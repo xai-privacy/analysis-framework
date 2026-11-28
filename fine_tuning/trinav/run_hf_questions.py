@@ -164,6 +164,11 @@ def main() -> int:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--format-hint", action="store_true")
     parser.add_argument(
+        "--disable-thinking",
+        action="store_true",
+        help="disable Qwen3 thinking mode in the tokenizer chat template",
+    )
+    parser.add_argument(
         "--all-data",
         action="store_true",
         help="run a complete baseline JSON dataset; base model only",
@@ -248,8 +253,14 @@ def main() -> int:
             else:
                 question += FORMAT_HINT
         messages = build_messages(question, system_prompt)
+        template_kwargs = (
+            {"enable_thinking": False} if args.disable_thinking else {}
+        )
         rendered_prompt = tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            **template_kwargs,
         )
         inputs = tokenizer.apply_chat_template(
             messages,
@@ -257,6 +268,7 @@ def main() -> int:
             add_generation_prompt=True,
             return_tensors="pt",
             return_dict=True,
+            **template_kwargs,
         )
         inputs = {key: value.to(device) for key, value in inputs.items()}
         prompt_length = inputs["input_ids"].shape[1]

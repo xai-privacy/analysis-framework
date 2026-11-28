@@ -139,6 +139,8 @@ For a CoT run, replace `--prompt-type baseline` with `--prompt-type cot`, output
 The matching full prompt template is loaded and populated automatically. The
 available types are `baseline` and `cot`; use `--prompt path/to/file.md` for a
 custom prompt template. `--prompt` and `--prompt-type` cannot be used together.
+For Qwen3, add `--disable-thinking` to either command to turn off the model's
+thinking mode via its chat template. Thinking remains enabled by default.
 
 The runner fills the prompt template with the `question` field from the JSON
 baseline file. The `--all-data` option is for complete base-model baseline runs
@@ -376,6 +378,8 @@ for a custom prompt template; do not pass both prompt options. An explicit
 `--format-hint` reinforces answer-format instructions; use the
 same prompt type and hint settings when comparing runs. For example, replace
 `--prompt-type baseline` with `--prompt-type cot` for an MBE CoT run.
+For Qwen3, add `--disable-thinking` to either run to disable thinking through
+the tokenizer chat template; it is enabled by default.
 
 Fine-tune on the training data, using validation loss to select the adapter:
 
@@ -479,35 +483,37 @@ scp -i fine_tuning/karimm_lease1.pem \
 Run baseline and CoT inference on all rows, in index order starting at question
 0. Training/test split labels are ignored. These runs record prompts and
 responses only and do not calculate metrics. Use distinct run names so the
-results are saved separately:
+results are saved separately. For Qwen3, add `--disable-thinking` to any
+command to disable thinking via its tokenizer chat template; thinking is
+enabled by default.
 
 ```bash
 python run_hf_legalbench.py \
 	--task legal_reasoning_causality \
 	--prompt-type baseline \
 	--model Qwen/Qwen3-4B \
-	--run-name causality-qwen3-baseline
+	--run-name causality-qwen3-baseline \
 	--output-root testing/baseline/huggingface/legalbench
 
 python run_hf_legalbench.py \
 	--task legal_reasoning_causality \
 	--prompt-type cot \
 	--model Qwen/Qwen3-4B \
-	--run-name causality-qwen3-cot
+	--run-name causality-qwen3-cot \
 	--output-root testing/cot/huggingface/legalbench
 
 python run_hf_legalbench.py \
 	--task privacy_policy_entailment \
 	--prompt-type baseline \
 	--model Qwen/Qwen3-4B \
-	--run-name privacy-qwen3-baseline
+	--run-name privacy-qwen3-baseline \
 	--output-root testing/baseline/huggingface/legalbench
 
 python run_hf_legalbench.py \
 	--task privacy_policy_entailment \
 	--prompt-type cot \
 	--model Qwen/Qwen3-4B \
-	--run-name privacy-qwen3-cot
+	--run-name privacy-qwen3-cot \
 	--output-root testing/cot/huggingface/legalbench
 ```
 

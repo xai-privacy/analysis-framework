@@ -156,6 +156,11 @@ def main() -> int:
     parser.add_argument("--run-name")
     parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--limit", type=int, help="run only the first N rows")
+    parser.add_argument(
+        "--disable-thinking",
+        action="store_true",
+        help="disable Qwen3 thinking mode in the tokenizer chat template",
+    )
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 
@@ -239,8 +244,14 @@ def main() -> int:
         if row_system_prompt:
             messages.append({"role": "system", "content": row_system_prompt})
         messages.append({"role": "user", "content": user_prompt})
+        template_kwargs = (
+            {"enable_thinking": False} if args.disable_thinking else {}
+        )
         rendered_prompt = tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            **template_kwargs,
         )
         inputs = tokenizer.apply_chat_template(
             messages,
@@ -248,6 +259,7 @@ def main() -> int:
             add_generation_prompt=True,
             return_tensors="pt",
             return_dict=True,
+            **template_kwargs,
         )
         inputs = {key: value.to(device) for key, value in inputs.items()}
         prompt_length = inputs["input_ids"].shape[1]
