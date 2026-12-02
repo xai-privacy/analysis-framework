@@ -1,0 +1,866 @@
+[
+  {
+    "index": 7,
+    "text": "If you're using our app, we do not use mobile device IDs (the unique identifier assigned to a device by the manufacturer) or Advertising IDs (for iOS 6 and later).",
+    "description": "The policy describes collection of the user's device ID (such as the Android ID) by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "train",
+    "explanation": "Does not entail the description due to explicit negation of device ID use. The clause references both the relevant party to the contract (\"we\") and the relevant data type (\"mobile device IDs\"), but its polarity is negative: it explicitly states \"we do not use mobile device IDs.\" Because the text disclaims rather than affirms collection or use of device IDs, it does not entail the description."
+  },
+  {
+    "index": 30,
+    "text": "Job applicants. If your Personal Information is submitted when applying for a position with our company, the information will be used solely in connection with considering and acting upon your application. We may retain your Personal Information, but only for the purpose of considering your application for current or future available positions. This information, which may include your name and contact information, prior education and experience, and other information you provide to us, may be shared with third-party service providers retained by us to collect, maintain and analyze candidate submissions for job postings.",
+    "description": "The policy describes collection of unspecified contact data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of unspecified contact information. The clause states that \"our company\" (\"we\", a party to the contract) receives and may retain Personal Information submitted by job applicants, explicitly including \"contact information\" without narrowing it to a specific channel (such as email or phone number). The additional statement that this data may be shared with third-party service providers does not negate the initial first-party collection."
+  },
+  {
+    "index": 106,
+    "text": "• Help your friends and contacts find you on Pinterest. For example, if you sign up using a Facebook account, we may help your Facebook friends find your account on Pinterest when they first sign up for Pinterest. Or, we may allow people to search for your account on Pinterest using your email address. • Respond to your questions or comments.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via implicit first-party collection inferred from described use of the user's email address. The clause states that Pinterest (\"we\", a party to the contract) may allow other users to search for a user's account \"using your email address.\" Although the excerpt describes a functional use rather than explicitly using the verb \"collect,\" enabling account lookup by email presupposes that the first party collects and stores the user's email address."
+  },
+  {
+    "index": 112,
+    "text": "II. Information We Collect In providing our services, we collect, store and use the following Information relating to you: \"Information\" is Personal Information and Non-Personal Information; \"Personal Information\" is any information or combination of information that relates to you, and can be used to identify you. Personal Information may include the following: information you make available to us when you open an account or use our services, such as your name, telephone number and email address; information which you make available to our services as you use them, including Shared Information you make available to others through our services and information you store using our services; Shared Information that others using our services make available about you, such as information contained in posts they make and communications they make to you and others using our services; and information we collect as you use our services, such as certain Location Data and Log Data.",
+    "description": "The policy describes collection of the user's e-mail by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a party mismatch (first-party collection only). The clause matches the data type and positive polarity—it explicitly states that the service collects the user's \"email address\" when an account is opened or services are used. However, collection is attributed solely to the first party (\"we collect, store and use\"), with no mention of ad networks, analytics services, or other third parties collecting email addresses."
+  },
+  {
+    "index": 126,
+    "text": "\"Location Data\" is information that we collect regarding your location (when you use a location-enabled service), including: the location of your device when you use our services, such as from the GPS, WiFi, compass, accelerometer or other sensors in your mobile device; the IP address of the device or internet service you use to access our services, other information made available by you or others that gives an indication as to where you are or have been located, such as account information that indicates where you are located and Shared Information you or others post indicating your location, such as any geotag information that is embedded in any photos you make available to us; and if you have provided us with your location data previously and would like us to delete such existing location data, you may be able to do so via our services.",
+    "description": "The policy describes collection of the user's e-mail by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to both a data-type mismatch and a party mismatch. First, the clause only defines and covers the collection of \"Location Data\" (such as GPS, WiFi, device sensors, IP addresses, and photo geotags) and never mentions email addresses. Second, it attributes collection exclusively to the first party (\"information that we collect\"), not to ad networks, analytics services, or other third parties."
+  },
+  {
+    "index": 134,
+    "text": "\"Location Data\" is information that we collect regarding your location (when you use a location-enabled service), including: the location of your device when you use our services, such as from the GPS, WiFi, compass, accelerometer or other sensors in your mobile device; the IP address of the device or internet service you use to access our services, other information made available by you or others that gives an indication as to where you are or have been located, such as account information that indicates where you are located and Shared Information you or others post indicating your location, such as any geotag information that is embedded in any photos you make available to us; and if you have provided us with your location data previously and would like us to delete such existing location data, you may be able to do so via our services.",
+    "description": "The policy describes collection of the user's WiFi location data by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a party mismatch (first-party collection only). The clause matches the data type and positive polarity by explicitly stating that device location data is collected from \"WiFi\" when using a location-enabled service. However, it attributes that collection solely to the first party (\"information that we collect\") and makes no mention of ad networks, analytics services, or other third parties collecting WiFi location data."
+  },
+  {
+    "index": 360,
+    "text": "3.2. We will also collect: Your screen name (user ID); Technical or other details about any device which you use to access the Services: Internet and/or network connection (including your IP address, Media Access Control (MAC), operating system, browser type or other software); hardware (including computer hardware or mobile model); mobile device details (including your mobile device type and number; mobile carrier details; and unique device identifier) or other technical details. Details of your use of the Services including, but not limited to: traffic data, location/geographical data, the Service resources that you access, the time you spend on the Services, crash reports and reasons for connection drops. Data that you provide to Us via any third party website, application or service (including Facebook or Google) which You use to access the Services or which you make publicly available on such third party website or service, or which you give Us via any forms on the website www.topeleven.com (or any other Nordeus or Top Eleven website), by text message, via player forums, data stored in Services log files or by contacting Us. Information provided when you report a problem with any of the Services. We may also ask you to complete surveys that We use for research purposes, although you do not have to respond to them.",
+    "description": "The policy describes collection of the user's mobile carrier name or other mobile carrier identifier by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of mobile carrier details. The clause explicitly states that the first party (\"We\", a party to the contract) \"will also collect\" mobile device details, specifically listing \"mobile carrier details.\" That phrase directly encompasses the user's mobile carrier name or other mobile carrier identifier."
+  },
+  {
+    "index": 383,
+    "text": "5.4. In the case the websites www.topeleven.com and www.nordeus.com: (i) These sites uses Google Analytics including its Remarketing feature based on Display Advertising (www.google.com/analytics/) for online advertising and for website analytics purposes - meaning that We use them to see how many visitors come to Our Site, the pages that generate interest and the links that visitors most often click on (amongst other things). Google Analytics uses cookies - small text files that are placed on your computer that store certain limited information about you. The cookies we use do not enable any visitor to Our Site to be individually identified and will only be used for online advertising and website analytics purposes. You can opt-out of Google Analytics for Display Advertising and customize Google Display Network ads using the Ads Preferences Manager.",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party deployment and use of cookies through a third-party analytics tool. Although the clause notes that \"Google Analytics uses cookies,\" it explicitly attributes the deployment and purpose of those cookies to the first party (\"We use them to see how many visitors come to Our Site\" and \"The cookies we use... will only be used for online advertising and website analytics purposes\"). This establishes collection and use of cookie identifiers by a party to the contract."
+  },
+  {
+    "index": 387,
+    "text": "We may collect information that You give to us, for example when You sign up to use our Services (in the Service or via third party login/connect). This information may include your name, unique username, pictures of yourself, e-mail address, date of birth, phone number.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of the user's email address. The clause affirms that the first party (\"We\", a party to the contract) \"may collect information that You give to us,\" explicitly including the user's \"e-mail address.\" Mentioning \"third party login/connect\" describes a sign-up mechanism through which the first party collects the data, rather than shifting collection to a third party."
+  },
+  {
+    "index": 400,
+    "text": "We may allow You to connect the Service to your social media account(s) such as through Facebook Connect, Apple's Game Center or any other third party service to obtain information about You when You consent to allow your social networking site to make that information available to 69 Studio and, consequently 69 Studio may be able to collect certain information from your social networking profile when your social networking site permits to make that information available. In such case we may collect Personal Information, such as your user ID, name, e-mail address, and profile picture that are available in your public profile with such third party, and content such as posts, comments, media, and applications. You may be able to control the types of personal data available in the profile of such third party services by adjusting the privacy settings available therein.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of the user's email address from a connected third-party profile. The clause states that when a user connects a social media account, 69 Studio (\"we\", a party to the contract) \"may collect Personal Information, such as your... e-mail address\" from the user's public profile. The third-party social networking service acts only as the source of the data, while the party to the contract is the collecting party."
+  },
+  {
+    "index": 422,
+    "text": "Location Information. When you use our Services, our third party services providers (such as Google Analytics) may collect and provide us with information about your location by converting your IP address into a rough geo-location. We may use this location information to improve and personalize our Services for you.",
+    "description": "The policy describes collection of the user's unspecified location data by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit third-party collection of general (rough) location data. The clause explicitly states that \"third party services providers (such as Google Analytics)\"—which directly matches analytics services and third parties—\"may collect... information about your location\" as a \"rough geo-location\" derived from an IP address. Because the policy affirms third-party collection of coarse location data without specifying a sensor-based location type (such as GPS, WiFi, or cell tower), it entails the description."
+  },
+  {
+    "index": 423,
+    "text": "Location Information. When you use our Services, our third party services providers (such as Google Analytics) may collect and provide us with information about your location by converting your IP address into a rough geo-location. We may use this location information to improve and personalize our Services for you.",
+    "description": "The policy describes collection of the user's cell tower location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a data-type mismatch (no cell tower location data mentioned). The clause only describes deriving a \"rough geo-location\" by converting the user's IP address and makes no mention of cell tower location data. Additionally, the collection itself is attributed to \"third party services providers (such as Google Analytics)\" who then provide the information to the first party, rather than direct first-party collection of cell tower data."
+  },
+  {
+    "index": 460,
+    "text": "Facebook Information: When you register for Developer using Facebook, use Facebook likes, or share links through Facebook Connect, Developer accesses data already provided to Facebook in accordance with their Privacy Policy, and is only granted access to that information via the permissions necessary to use the games or services. Developer reviews Facebook data such as age, location, and gender along with various game and social data about how you are playing a game or using the web site in order to make our games and site more awesome. This information may be stored in cookies on your computer. Developer does not share or sell this information with any party.",
+    "description": "The policy describes receiving data from the Facebook single sign on service",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit receipt of user data through Facebook registration and Facebook Connect. The clause states that when a user registers \"using Facebook\" or uses \"Facebook Connect\" (Facebook's single sign-on service), Developer \"accesses data already provided to Facebook\" and \"reviews Facebook data such as age, location, and gender.\" The final sentence disclaiming onward sharing or sale does not negate Developer's receipt of data from Facebook."
+  },
+  {
+    "index": 575,
+    "text": "11. Your EU Data Protection Rights Changing Your Profile Because you control your profile, you can see the personal information you've provided to us by accessing your \"Profile\" page, which gives you the option to correct or update your information at any time by just logging into the Services. Once you register, you will be able to change most of your personal information, including: your name; your country; your contact email address; your profile picture; and your password. You will not be able to change your birth date. You will also have the option to delete questions and answers posted to your profile at any time.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party collection of the user's contact email address upon registration. Although the section focuses on profile-editing rights, it explicitly refers to \"the personal information you've provided to us\" and lists \"your contact email address\" among the personal information stored after registration. This directly confirms collection of the user's email address by a party to the contract (\"us\")."
+  },
+  {
+    "index": 640,
+    "text": "Here are a few additional important things you should know about our use of tracking technologies (e.g., cookies, HTML-5 stored technologies): We ask for your prior consent to use cookies and tracking technologies policies when you join the App We offer certain features that are available only through the use of tracking technologies.",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party use of cookies and similar tracking technologies. The clause affirms \"our use of tracking technologies (e.g., cookies, HTML-5 stored technologies)\" by a party to the contract (\"We\") upon obtaining prior user consent and to deliver certain App features. Cookies and HTML-5 storage directly correspond to HTTP cookies and similar identifiers, and their use presupposes collecting and storing identifier data."
+  },
+  {
+    "index": 657,
+    "text": "Personal Information and Non-Personal Information Doodle Mobile may collect personal and non-personal information from you when you use the Service. Personal information is information that specifically identifies an individual, including, but not limited to, an individual's name, phone number, credit card or other billing information, email address and home address. This Privacy Policy in no way limits or restricts our collection of aggregate or anonymous information. In this Privacy Policy, we refer to all information collected from or about you, including personal information and non-personal information, as \"Your Information.\" Use of Applications When you launch any of our applications, we collect information regarding your device type, operating system and version, carrier provider, IP address, Media Access Control (MAC) address, International Equipment Mobile ID (IMEI), whether you are using a point package, the game version, the device's geo-location, language settings, and unique device ID. In addition, we create a unique user ID to track your use of our Service. This unique user ID is stored in connection with your Account profile information to enable us to move Your Information to a new device at your request. In addition, it may be used to link a character with which you play our games to your username on the Forums. When you play our games, we also collect information about your play and interaction with other users and the Service.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of unspecified device geo-location. The clause explicitly states that Doodle Mobile (\"we\", a party to the contract) collects \"the device's geo-location\" whenever a user launches its applications. Because it specifies geo-location without restricting it to a particular source (such as GPS, WiFi, or cell tower), it directly entails collection of unspecified location data."
+  },
+  {
+    "index": 818,
+    "text": "We also may collect certain information automatically when you visit the Services, including: Your Internet Protocol (IP) address, which is the number automatically assigned to your computer whenever you access the Internet and that can sometimes be used to derive your general geographic area; Your device type or mobile carrier; Other unique identifiers, including mobile device identification numbers; Your browser type and operating system; Sites you visited before and after visiting the Services; Pages you view and links you click on within the Services; Information collected through cookies, web beacons, Local Shared Objects, and other technologies; Information about your interactions with e-mail messages, such as the links clicked on and whether the messages were received, opened, or forwarded; and Standard Server Log Information",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party collection of IP addresses explicitly noted as a means to derive general geographic location. The clause states that the first party (\"We\", a party to the contract) automatically collects the user's IP address and explicitly notes that it \"can sometimes be used to derive your general geographic area.\" While indirect—phrased as a capability of IP addresses rather than an explicit statement of direct location collection—disclosing IP collection alongside its use to infer general geographic area entails collection of unspecified coarse location data."
+  },
+  {
+    "index": 885,
+    "text": "Communicate with you by e-mail, postal mail, telephone and/or mobile devices (including through in-application advertising) about products or services that may be of interest to you either from us, our parent or subsidiary companies or other third parties. If you do not wish to receive in-application advertising, in some cases you can upgrade to the paid version of the app;",
+    "description": "The policy describes collection of the user's postal address by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via implicit first-party collection inferred from described communication by postal mail. The clause describes the first party communicating with the user \"by... postal mail\" regarding products or services from \"us, our parent or subsidiary companies or other third parties.\" Although it focuses on a use case rather than explicitly stating \"we collect your postal address,\" sending postal mail to the user presupposes that the party to the contract collects and holds the user's postal address."
+  },
+  {
+    "index": 899,
+    "text": "Manage and improve the Apalon App(s). For this purpose, we may use and combine your Information which we collect across different Apalon Apps used by you; When we collect your precise geolocation data (subject to your consent) (which may be via the device's cellular, Wi-Fi, Global Positioning System (GPS) networks and/or Bluetooth information), we do so to provide you with our location-related products and services, for example to provide you with forecast and weather alerts for your location, and also to facilitate, measure, or otherwise support advertising by third parties (through our apps or third parties' apps) that may be related to your location over time. When you share your Information with us via a social network provider like Facebook, we use this to show Information on your social network profile (subject to your privacy setting and preferences for such social network) and to allow you to share Information about our services with your connections or on your social network profile.",
+    "description": "The policy describes receiving data from an unspecified single sign on service",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description because the clause describes social-network sharing rather than a single sign-on service. The clause states that the user may \"share your Information with us via a social network provider like Facebook\" to display or share content on a social network profile. While \"a social network provider like Facebook\" leaves other providers unspecified, the text never mentions authentication, account registration, or login via a single sign-on (SSO) service."
+  },
+  {
+    "index": 906,
+    "text": "https://support.google.com/ads/answer/2662922?hl=en http://www.networkadvertising.org/choices/ http://www.aboutads.info/choices/ 5. SHARING YOUR INFORMATION We may share your Information as follows: We may share your Information with our authorized service providers that perform certain services on our behalf. These services may include providing customer service and marketing assistance, performing business and sales analysis, supporting our Apalon Apps functionality, and supporting marketing promotions (e.g., contests and sweepstakes) surveys and other features offered through our Apalon Apps. These service providers may have limited access to your Information, which is needed to perform their functions, but are not permitted to share or use such Information for any other purposes.",
+    "description": "The policy describes collection of the user's unspecified location data by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a data-type mismatch and an action/party mismatch. First, the clause refers only generically to \"your Information\" and makes no mention of location data. Second, it describes first-party sharing with \"authorized service providers\" that act solely on the first party's behalf with limited access, rather than independent collection of location data by ad networks, analytics services, or other third parties. The opt-out URLs at the start of the excerpt are trailing artifacts without any accompanying disclosure of location collection."
+  },
+  {
+    "index": 918,
+    "text": "We may also allow third-parties, including our authorized service providers, parent and subsidiary companies, affiliates, advertising companies and ad networks, to display advertisements in the Apalon Apps or other apps or use App Identifiers for the purpose of advertising and direct marketing. These companies may use technologies to collect data about users, including non-precise and/or precise location data, to help them tailor relevant ads and content and analyze and measure ads' effectiveness or, more generally, brand and mobile audiences. These companies may collect this data through SDKs or from users who view or interact with their advertisements. We combine Information internally at IAC across different Apalon Apps. This means, for example, that we may combine your Information from our Notepad app with Information we have about you in our Emoji app. This will enable us to provide more tailored and personal experiences and services to you across our family of Apalon Apps which are described www.apalon.com",
+    "description": "The policy describes collection of the user's IP location data by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via a reference to \"non-precise and/or precise location data\". The clause matches the party and positive polarity by stating that third parties—including \"advertising companies and ad networks\"—may collect \"non-precise and/or precise location data\" through SDKs or ad interactions. While it never mentions IP addresses or IP-derived location data specifically, the description is sufficiently specific to entail collection of IP location data."
+  },
+  {
+    "index": 956,
+    "text": "We use clear gifs in our HTML-based emails to let us know which emails have been opened by recipients. This allows us to gauge the effectiveness of certain communications and the effectiveness of our marketing campaigns. If you would like to opt-out of these emails, please see \"Choice and Opt-out.\"",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party use of clear GIFs (pixel tags) to track email opens. The clause states that the first party (\"We\", a party to the contract) uses \"clear gifs\" in HTML-based emails to track which emails recipients open. Clear GIFs are synonymous with pixel tags/web beacons, and using them to monitor recipient opens directly entails first-party collection of tracking identifier data."
+  },
+  {
+    "index": 1007,
+    "text": "COLLECTED INFORMATION What do we collect? We or our TPPs, may require Customers who register to purchase products (including, but not limited to, end-user licenses to use our intellectual property) from our Website or within our Apps, to be on our e-mail list, or generally to use our products, including, but not limited to, our Website and Apps (collectively, the \"Service\" or \"Services\") to give Us or our TPPs contact and other information, which may include but is not limited to Your name, company name, address, phone number, email address, cookies, IP address (collectively \"Personal Information\"). You can opt out of providing said information by not entering it when asked or not visiting the Website or using the Apps, although not providing it may hinder Your ability to use the Services. You can opt out of any correspondence from Us by following the applicable opt out procedures listed on any correspondence, but You should be aware that archival or back-up copies of said Personal Information will not cease to exist and your Personal Information may still be included in the aggregate and in the Hottrix history files. Further, We are under no obligation to remove said information or make any edits to your Personal Information and shall not be held liable for failing to do so nor for any of our TPPs failure to do so.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of the user's IP address. Under \"What do we collect?\", the clause states that the first party (\"We\" / \"Us\", a party to the contract) or its third-party providers may require customers to provide Personal Information, explicitly listing \"IP address.\" The inclusion of \"our TPPs\" as an alternative or additional recipient does not negate first-party collection."
+  },
+  {
+    "index": 1130,
+    "text": "When you access our App by or through a mobile device, we may receive or collect and store a unique identification numbers associated with your device (\"Device ID\"), mobile carrier, device type and manufacturer, phone number, and, depending on your mobile device settings, your geographical location data, including GPS coordinates (e.g. latitude and/or longitude) or similar information regarding the location of your mobile device.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of general geographical location data. The clause states that the first party (\"we\", a party to the contract) \"may receive or collect and store... your geographical location data, including GPS coordinates (e.g. latitude and/or longitude) or similar information regarding the location of your mobile device.\" Although GPS coordinates are cited as an example, the open-ended phrases \"geographical location data\" and \"or similar information\" encompass unspecified location data."
+  },
+  {
+    "index": 1142,
+    "text": "Though We do not use cookies in order to track your movement around the web, Our websites (http://www.hipsterwhale.com and http://www.crossyroad.com) use Google Analytics to help analyse how users use these sites. The tool uses cookies to collect internet log information and general visitor behaviour information in an anonymous form. The information generated by the cookie about your use of the website, including your IP address, is transmitted to Google. This information is then used to evaluate use of our website and to compile statistical reports on website activity.",
+    "description": "The policy describes collection of the user's IP address by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit transmission of the user's IP address to Google Analytics. The clause states that the websites use \"Google Analytics\" (a third-party analytics service) and that information generated by its cookie, \"including your IP address, is transmitted to Google.\" The opening disclaimer (\"Though We do not use cookies in order to track your movement around the web\") only limits the first party's cross-site tracking and does not negate Google Analytics' collection of IP addresses."
+  },
+  {
+    "index": 1143,
+    "text": "In order to use your community forum, you must register and provide a username, password and email address.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via mandatory first-party registration requiring the user's email address. The clause states that to use the platform's community forum, the user \"must register and provide a username, password and email address.\" Requiring users to submit an email address during account registration directly establishes collection of the user's email by the service provider (a party to the contract)."
+  },
+  {
+    "index": 1382,
+    "text": "Information Collected by Cookies and Other Tracking Technologies: We use various technologies to collect information, and this may include sending cookies to your computer or mobile device. Cookies are small data files stored on your hard drive or in device memory that helps us to improve our Services and your experience, see which areas and features of our Services are popular and count visits. For more information about cookies, and how to disable them, please see \"Your Choices\" below. We may also collect information using web beacons (also known as \"tracking pixels\"). Web beacons are electronic images that may be used in our Services or emails and help deliver cookies, count visits, understand usage and campaign effectiveness and determine whether an email has been opened and acted upon.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entail the description by implicitly mentioning that \"Web beacons ... may be used in our ... emails\". The clause describes first-party collection of usage and engagement data via cookies and web beacons. It notes that web beacons may be embedded \"in our Services or emails\" to check whether an email was opened or acted upon. While it does not explicitly state that the party collects the user's email address, such collection is implicit."
+  },
+  {
+    "index": 1397,
+    "text": "This Privacy Policy explains BlackBerry's practices with respect to the processing of your personal information which includes the collection, use, processing, transfer, storage or disclosure of your personal information, except where a BlackBerry subsidiary or affiliate has published its own separate privacy policy. In addition, agreements or notices associated with a particular BlackBerry product, service, software or website (\"BlackBerry Offering\") may provide additional information about BlackBerry's processing of your personal information (\"Notice\"). The application of this Privacy Policy remains subject to applicable laws including legislation, regulations and the orders of any courts or other lawful authorities, other lawful requests or legal processes. Where applicable, the data controller in respect of your personal information is the BlackBerry entity with whom you have entered into an agreement. BlackBerry's accountability BlackBerry's purposes for using your personal information Your consent When obtaining consent is not required Children Aggregated or anonymous information Types of information processed Account and membership information Applications Cloud-based or back-up data Cookies or similar technologies Financial information General usage data Location information Quality assurance and customer service Third party information BlackBerry's processing of your personal information Retention International operations and onward transfers Marketing communications from BlackBerry Service-related communications from BlackBerry Information sharing Third Party Offerings Accuracy of your personal information Safeguarding your personal information Your obligations to safeguard your personal information BlackBerry's ongoing efforts to be transparent You can access your personal information",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via an overview listing \"Cookies or similar technologies\" as a type of information processed (including collected) by BlackBerry. The excerpt defines \"processing\" as including \"the collection, use, processing, transfer, storage or disclosure\" of personal information by \"the BlackBerry entity with whom you have entered into an agreement\" (a party to the contract). In the attached table of contents under \"Types of information processed,\" it explicitly lists \"Cookies or similar technologies,\" which aligns with HTTP cookies, pixel tags, and similar identifiers—though only at a high-level index level rather than in a detailed operational clause."
+  },
+  {
+    "index": 1560,
+    "text": "4. User information 4.1. Users' personal data The Users' personal data include: 4.1.1. data that are provided by the Users and are minimally necessary for registering on the Site: name, surname, sex, mobile phone number and/or e-mail; 4.1.2. data that are provided by the Users using the edit section for their Site pages http://vk.com/edit (including family status, date of birth, native city, family relations, home address, education details);",
+    "description": "The policy describes collection of the user's gender by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of the user's sex during site registration. The clause explicitly states that personal data \"provided by the Users and... minimally necessary for registering on the Site\" (collected by the site operator, a party to the contract) includes \"sex.\" In privacy-policy data taxonomies, collecting a user's sex directly entails collection of the user's gender."
+  },
+  {
+    "index": 1722,
+    "text": "Information Collected Automatically Usage Information. Whenever you visit or interact with the Platforms, we, as well as any third-party advertisers and/or service providers, may use a variety of technologies that automatically or passively collect information about how the Platforms are accessed and used (\"Usage Information\"). Usage Information may include Device Identifiers (as defined below), browser type, device type, operating system, application version, the page served, the time, the preceding page views, and your use of features or applications on the Platforms, such as song history, interaction with friends and group activities. This information helps us keep our Platforms fresh and interesting to our visitors and allows us to tailor content to a visitor's interests.",
+    "description": "The policy describes collection of the user's ZIP code by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a data-type mismatch (no ZIP code or location data mentioned). Although the clause describes automatic collection of \"Usage Information\" by the first party (\"we\") and third parties, the enumerated categories cover only technical and behavioral metadata (device identifiers, browser/device type, OS, app version, pages viewed, timestamps, song history, and social interactions). It makes no mention of ZIP codes, postal codes, or any geographic data."
+  },
+  {
+    "index": 1732,
+    "text": "Information Collected Automatically Usage Information. Whenever you visit or interact with the Platforms, we, as well as any third-party advertisers and/or service providers, may use a variety of technologies that automatically or passively collect information about how the Platforms are accessed and used (\"Usage Information\"). Usage Information may include Device Identifiers (as defined below), browser type, device type, operating system, application version, the page served, the time, the preceding page views, and your use of features or applications on the Platforms, such as song history, interaction with friends and group activities. This information helps us keep our Platforms fresh and interesting to our visitors and allows us to tailor content to a visitor's interests.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description of a party's IP address collection implicitly by referring to \"Device Identifiers\". The clause states that the first party (\"we\") automatically collects \"Usage Information\" including \"Device Identifiers (as defined below)\", browser type, device type, OS, and activity metadata. While it never explicitly mentions IP addresses and the definition of \"Device Identifiers\" is omitted from this excerpt, collection of IP addresses is entailed because an IP address, by its general definition, is used to identify a device to which web requests or other Internet traffic is being routed to."
+  },
+  {
+    "index": 1735,
+    "text": "Information Collected Automatically Usage Information. Whenever you visit or interact with the Platforms, we, as well as any third-party advertisers and/or service providers, may use a variety of technologies that automatically or passively collect information about how the Platforms are accessed and used (\"Usage Information\"). Usage Information may include Device Identifiers (as defined below), browser type, device type, operating system, application version, the page served, the time, the preceding page views, and your use of features or applications on the Platforms, such as song history, interaction with friends and group activities. This information helps us keep our Platforms fresh and interesting to our visitors and allows us to tailor content to a visitor's interests.",
+    "description": "The policy describes receiving data from an unspecified single sign on service",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a complete topic mismatch (no single sign-on service mentioned). The clause describes automatic collection of technical and behavioral \"Usage Information\" when users visit or interact with the Platforms. It makes no reference to authentication, third-party login providers, or receiving user data from any single sign-on (SSO) service."
+  },
+  {
+    "index": 1843,
+    "text": "Profile information: You may choose, at your discretion, to provide additional information for your public profile on SoundCloud® - for example: your real name a user name (which may be your real name or a pseudonym) the city and country in which you live a profile picture, profile header image or avatar information about how you categorize yourself with respect to your content (for example, whether you are a musician, a label or some other category of creator) details of your other websites and social media profiles, including links to those websites and profiles None of this profile information is mandatory, and any information you do provide may be deleted, edited, changed or amended by you at any time. For more information, see the Choice and Control section below.",
+    "description": "The policy describes collection of the user's city by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via optional first-party collection of the user's city for their SoundCloud profile. The clause states that users may choose to provide \"the city and country in which you live\" for their public profile on SoundCloud (a party to the contract). The fact that supplying profile information is voluntary and editable does not negate that the policy describes collection of the user's city."
+  },
+  {
+    "index": 2073,
+    "text": "Automatic Data Collection and Advertising We may use tools or third party analytical software to collect and use certain non-personal data that does not enable us to identify you. The types of non-personal data we may collect and use include, but are not limited to: (i) mobile device identifiers, such as the resettable advertising identifier assigned to your device; (ii) mobile device type and device properties; (iii) mobile device software platform and firmware; (iv) mobile phone carrier; (v) geographical data; and (vi) other non-personal data as reasonably required by us to enhance our services.",
+    "description": "The policy describes collection of the user's device ID (such as the Android ID) by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party collection using third-party tools necessarily implying that third parties collect the data. The clause states that \"We may use tools or third party analytical software to collect and use... mobile device identifiers, such as the resettable advertising identifier.\" While the collecting entity is explicitly the first party (\"we may collect and use\"), it utilizes \"third-party analytical software\" collecting the device IDs."
+  },
+  {
+    "index": 2236,
+    "text": "Location Information: As part of registration for the Pandora Service, you agree to provide us with, and allow us to use, your zip or postal code. Additionally, we may collect and use approximated or realtime location information, such as GPS location, from devices you use to access the Pandora Service. We will provide you with notice and an opportunity to consent before we access and collect your realtime location information, and depending on your device manufacturer, you may have the ability to revoke this consent at any time.",
+    "description": "The policy describes collection of the user's GPS location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of GPS location information. The clause explicitly states that the first party (\"we\", the Pandora Service) \"may collect and use approximated or realtime location information, such as GPS location, from devices you use to access the Pandora Service.\" Conditioning collection on user notice and consent does not negate that the policy describes GPS location collection."
+  },
+  {
+    "index": 2237,
+    "text": "Location Information: As part of registration for the Pandora Service, you agree to provide us with, and allow us to use, your zip or postal code. Additionally, we may collect and use approximated or realtime location information, such as GPS location, from devices you use to access the Pandora Service. We will provide you with notice and an opportunity to consent before we access and collect your realtime location information, and depending on your device manufacturer, you may have the ability to revoke this consent at any time.",
+    "description": "The policy describes collection of the user's IP location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via approximated location information by the first party. The clause describes first-party collection of \"zip or postal code\" and \"approximated or realtime location information, such as GPS location.\" While it never mentions IP addresses or IP-derived location data specifically, the mentioning of GPC location is just one example. Approximated location could derive from several sources (e.g., cell towers, Wi-Fi, or ZIP code), including from IP addresses."
+  },
+  {
+    "index": 2302,
+    "text": "information we collect about you from our other group companies or other third party companies (including publishing partners, platforms, advertising platforms and partners and data aggregators) which may include attributes about you and your interests, as well as other games and services you use, demographic and general location information. We will use this information as described in this policy subject to any limitations in the privacy policy of the company that collected the information from you.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of general location information from third-party sources. The clause states that the first party (\"we\", a party to the contract) collects \"general location information\" about the user from group companies and third-party partners. Receiving this data from third parties still constitutes first-party collection, and \"general location information\" directly matches unspecified location data."
+  },
+  {
+    "index": 2417,
+    "text": "When you play Laserbreak, we may record certain information in relation to your activity such as: IP or proxy server IP; Location (Country only); Date and time of access to the app; Length of session; The sections or levels of the app which have been accessed; Buttons or links within the app that have been activated; The number of times the app has been accessed during any period; The device and operating system used to access the app.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a specificity mismatch (location is explicitly restricted to country-only rather than unspecified). While the clause states that the first party (\"we\") may record location data, it explicitly specifies and restricts the granularity to \"Location (Country only).\" Because the type of location data is explicitly defined as country-level rather than left unspecified, it does not strictly entail collection of unspecified location data."
+  },
+  {
+    "index": 2422,
+    "text": "Information we collect about you United collects and maintains information, including personal information, about you directly from you (both online and offline), automatically when you use our sites and third party sites. We collect information from you when you make travel arrangements, contact us, complete a survey, register for the MileagePlus program, participate in a promotion, or otherwise interact with us. The type of information we collect about you depends on your particular interaction with us, and may include, but not limited to, the following information: Name; Contact information; MileagePlus number and security information; Gender and date of birth; Payment information (e.g., credit card information); Passport information and photograph; Government ID or redress number; Images; Travel preferences and special requests; Purchase information (including both travel and non-travel purchases); User and activity data from our sites and applications; Survey responses; and Tax identification number of promotion or survey winner, depending on the value of the prize.",
+    "description": "The policy describes collection of the user's gender by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of the user's gender. The clause explicitly states that United (\"we\", a party to the contract) collects personal information from users that includes \"Gender and date of birth.\""
+  },
+  {
+    "index": 2469,
+    "text": "Cookies help establish a user session and allow our server to provide site users with the appropriate information, advertisements and services. We also use cookies to ensure you obtain the information you request, to authenticate your authority to access the site and to track the usage of our websites in order to improve the site(s) according to our customers' needs. If you are a registered user on our site and you elect to have the site store your MileagePlus number, the cookie stored on your computer will contain your MileagePlus number.",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party use of cookies to track usage and authenticate sessions. The clause states that the first party (\"our server\", \"We\") uses cookies stored on the user's computer to establish sessions, authenticate access, and track website usage, which directly entails first-party collection of cookie identifiers."
+  },
+  {
+    "index": 2623,
+    "text": "In addition, they may be able to collect information about you, including your activity on the ZeroFour Sites, and they may notify your connections on the social networking platform about your use of the ZeroFour Sites.",
+    "description": "The policy describes collection of the user's unspecified identifiers by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a data-type mismatch (mentions user activity and general information, not identifiers). Although the clause describes data collection by third parties (\"they\", referring to social networking platforms), it only specifies \"information about you, including your activity on the ZeroFour Sites.\" It makes no mention of device, account, or unspecified identifiers."
+  },
+  {
+    "index": 2665,
+    "text": "Location information When you use Google services, we may collect and process information about your actual location. We use various technologies to determine location, including IP address, GPS, and other sensors that may, for example, provide Google with information on nearby devices, Wi-Fi access points and cell towers.",
+    "description": "The policy describes collection of the user's WiFi location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of location information using nearby Wi-Fi access points. The clause explicitly states that Google (\"we\", a party to the contract) collects and processes actual location information using technologies and sensors that provide \"information on nearby devices, Wi-Fi access points and cell towers,\" directly entailing collection of WiFi-based location data."
+  },
+  {
+    "index": 2775,
+    "text": "We make other tools available to sync information with our Services, and may also develop additional features that allow Members to use their account in conjunction with other third-party services. For example, our mobile applications allow you to sync your device's calendar, email and/or contacts apps with our Services to show you the LinkedIn profiles of meeting attendees, email correspondents and/or your contacts.",
+    "description": "The policy describes collection of contact data from a user's address book on the phone by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party mobile app functionality that syncs the user's device contacts with the service. The clause states that the first party's (\"our\", LinkedIn's) mobile applications allow users \"to sync your device's calendar, email and/or contacts apps with our Services\" to match contacts with LinkedIn profiles. Syncing a mobile device's contacts app with the platform directly entails collection of phone address book contact data."
+  },
+  {
+    "index": 2863,
+    "text": "Social Networks. If you connect your Shazam account to any social network or music streaming service, including, but not limited to, Facebook, Google+ or Spotify, your name, birthdate, email address, gender, friend list, profile picture and playlists, along with other elements of your social network profile that you have made available may be shared with other Shazam users. Further, your Facebook friends/contacts may be able to use the Shazam apps to search for or view your Shazam profile and the data contained therein, such as your tags and other activity, including date/time. Please refer to the privacy settings in your social network or music streaming account for information about what data is shared with Shazam and other connected applications and to manage the data that is shared through your account, including information about your activities using our sites or apps. Go to the \"preferences\" screen to see your options to adjust the access levels to the data in your Shazam profile but, again, if you don't want a social network or music streaming service to gain access to your data, do not connect to that network via Shazam. If you would like to disconnect a social media or music streaming account from Shazam, refer to the settings of that social media or music streaming account and its provider.",
+    "description": "The policy describes collection of the user's gender by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via first-party receipt of the user's gender from connected social networks. The clause states that when a user connects their Shazam account to a social network or streaming service, data including \"gender\" is shared with Shazam (\"what data is shared with Shazam and other connected applications\") and may be displayed to other Shazam users. Receiving profile attributes from a connected third-party account entails collection of the user's gender by Shazam, a party to the contract."
+  },
+  {
+    "index": 2876,
+    "text": "Location Information We may use and store information about your location depending on the permissions you have set on your device. We use this information to provide features of our Service, to improve and customize our Service. You can enable or disable location services when you use our Service at anytime, through your mobile device settings.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party storage and use of general location information. The clause states that the first party (\"We\", a party to the contract) \"may use and store information about your location\" based on device permissions, without restricting it to a specific mechanism or granularity (e.g., GPS, IP, or city). Storing general location information directly entails collection of unspecified location data."
+  },
+  {
+    "index": 2936,
+    "text": "You can always choose whether you wish to receive promotional email, SMS messages, telephone calls and postal mail from Microsoft. You can also opt out from receiving interest-based advertising from Microsoft by visiting our opt-out page.",
+    "description": "The policy describes collection of the user's postal address by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via an implicit explanation of marketing opt-out choices. The clause explains that users can choose whether to receive promotional communications, including \"postal mail from Microsoft.\" Sending postal mail presupposes possessing an address. While the excerpt describes communication preferences and opt-out rights rather than describing the collection of the user's postal address, it is implicit that such collection occurs."
+  },
+  {
+    "index": 3020,
+    "text": "When you share content to a social network like Facebook from a phone that you have synced with your OneDrive account, your content is either uploaded to that network or a link to that content is posted to that network. Content posted to social networks and hosted on OneDrive is accessible to anyone on that social network. To delete the content, you need to delete it from the social network and from OneDrive.",
+    "description": "The policy describes receiving data from the Facebook single sign on service",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a direction and topic mismatch (describes outbound sharing to Facebook, not receiving data via Facebook SSO). The clause describes users sharing or uploading content *to* a social network like Facebook from a synced OneDrive phone. It makes no mention of receiving data *from* Facebook or using Facebook's single sign-on (SSO) service for authentication."
+  },
+  {
+    "index": 3037,
+    "text": "If you opt in to SwiftKey Cloud, we will collect your email address, basic demographic data, and data about the words and phrases you use to enable services such as personalization, prediction synchronization, and backup. Our prediction technology learns from the way you use language to build a personalized language model. This model is an optimized view of the words and phrases that you use most often, and reflects your unique writing style. To do this, the SwiftKey Keyboard for Android accesses your SMS messages upon first installation. The SwiftKey personalization service, which is a feature of SwiftKey Cloud, also accesses your recent content from online services that you specify, such as Gmail, Facebook and Twitter. If you are logged into SwiftKey Cloud, this data will be transferred over encrypted channels to our servers. Where a field has been flagged by a website or app as denoting a password field or payment data, SwiftKey does not log, store, or learn from this data.",
+    "description": "The policy describes collection of the user's unspecified demographic data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of unspecified \"basic demographic data.\". The clause explicitly states that if a user opts in to SwiftKey Cloud, the first party (\"we\") \"will collect your... basic demographic data.\" Because it does not enumerate specific demographic attributes, it directly entails collection of unspecified demographic data."
+  },
+  {
+    "index": 3041,
+    "text": "ActivationActivationmainactivationmodule Summary When you activate Windows, a specific product key is associated with the device on which your software is installed. The product key and data about the software and your device is sent to Microsoft to help validate your license to the software. This data may be sent again if there is a need to re-activate or validate your license. On phones running Windows, device and network identifiers, as well as device location at the time of the first power up of the device, are also sent to Microsoft for the purpose of warranty registration, stock replenishment, and fraud prevention.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit transmission of unspecified \"device location\" to Microsoft. The clause explicitly states that on phones running Windows, \"device location at the time of the first power up of the device\" is \"sent to Microsoft\" (a party to the contract). Because the method and granularity of the location data are not specified, this directly entails collection of unspecified location data."
+  },
+  {
+    "index": 3112,
+    "text": "Information Related to Your Mobile Device: We may collect and store information related to your mobile device. In some cases, we, or Yahoo (who we use for mobile analytics and other services), may receive, generate, or assign your mobile device a unique identifier for the purposes described above in \"Information Related to Use of the Services.\" We may also ask you to provide your phone number to enable new products and improve the Services, such as by enabling multi-factor authentication for Account login. We will always ask you whether it's OK for us to collect and store your phone number.",
+    "description": "The policy describes collection of the user's device ID (such as the Android ID) by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit receipt or assignment of a unique mobile device identifier by Yahoo as a third-party analytics provider. The clause states that \"Yahoo (who we use for mobile analytics and other services), may receive, generate, or assign your mobile device a unique identifier.\" Naming a third-party mobile analytics service receiving or generating a unique mobile device identifier directly entails third-party collection of the user's device ID."
+  },
+  {
+    "index": 3131,
+    "text": "On first launch, the Licensed Application will request permission to use location data.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via the first-party application requesting permission to access and use unspecified location data. The clause states that the \"Licensed Application\" (the first party's app) \"will request permission to use location data\" on first launch. Requesting permission to use device location data entails first-party collection/access, and because no specific location method or granularity is stated, it matches unspecified location data."
+  },
+  {
+    "index": 3304,
+    "text": "Information You Give Us We may collect information you choose to provide to us, such as your name, email address, mobile phone number, your photo, your friends' contact information as stored on your phone, and the content that you create, such as your texts, photos, and videos. If, as part of your use of the Service, you connect your Service account with an account from a supported social network account, such as Facebook (a \"Social Media Account\"), we may receive personal information from the corresponding social network that relates to your Social Media Account. Such personal information may be about you and/or your Social Media Account contacts. Please check the policies of the applicable social network in order to understand what information we receive. Even if you later disconnect your Service account from your Social Media Account, we still keep a copy of the personal information (such as your Social Media Account profile photo and your contact list) that we received from the connection of the two accounts, so that we may more easily connect you with your Social Media Account contacts who register with the Service in the future.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via explicit first-party collection of the user's email address. Under \"Information You Give Us,\" the clause explicitly states that the first party (\"We\", a party to the contract) \"may collect information you choose to provide to us, such as your name, email address...\""
+  },
+  {
+    "index": 3319,
+    "text": "Information Automatically Collected We use a third-party Service Provider (defined below) to automatically log information about you and your computer or mobile device, and how you use and interact with the Service. For example, when you access the Service, we may log your operating system type, browser type and language, the pages you viewed, how long you spent on a page, access times, Internet protocol (IP) address, your mobile device ID, mobile device serial number, unique user ID, wireless carrier, and information about your use of and actions on the Service. We may also use third party advertisements to support our Service. Some of these advertisers may use technology such as cookies, web beacons, pixel tags, or log files when they advertise on our Service, which may send these advertisers information, including your non-personal information.",
+    "description": "The policy describes collection of the user's SIM serial number by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via a non-exhaustive list of third-party collected data types similar to the SIM serial number. The clause mentions logging \"mobile device serial number,\" \"mobile device ID,\" and \"wireless carrier\" via a third-party service provider. While a device's hardware serial number is distinct from a SIM card's serial number (ICCID), which is not mentioned explicitly, it is still entailed. The enumeration of collected data types is not exhaustive (\"For example, ...\") and \"information about you and your computer or mobile device\" is specific enough to cover SIM serial numbers."
+  },
+  {
+    "index": 3564,
+    "text": "Lookout reserves the right to change this Privacy Policy to reflect changes in the law, our data collection and use practices, the features of our services, or advances in technology. Please check this page periodically for changes. By continuing to use our services, you accept those changes and agree to be bound by the updated policy. Please contact us at privacy@lookout.com if you have any questions about this Privacy Policy. We Collect Information From You to Provide You with a Service Information Lookout Collects What You Should Know About Specific Products Cookie Policy How We Use the Information We Collect Your Choices Data Retention Policy Information Posted to Our Blog and Community Forum Is Public We Take Security Seriously You Are Responsible for Maintaining the Accuracy and Confidentiality of Your Email Address and Password Notice to California Users International Visitors and the Privacy Shield Users Under 13 We Are Not Responsible for Content on Third-Party Websites This Privacy Policy Will Apply Upon Change in Control We Post Updates on Our Website Whenever This Policy Changes Contact Us if You Have Any Questions or Concerns",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description implicitly by listing a table-of-contents heading about user responsibility for email/password confidentiality. The excerpt contains a policy-change notice, Lookout's own contact address (\"privacy@lookout.com\"), and a table of contents that includes the heading \"You Are Responsible for Maintaining the Accuracy and Confidentiality of Your Email Address and Password.\" That heading presupposes that users have an email-based account. While the text does not explicitly describe the collection of the user's email address, it is implicit that it must have been collected."
+  },
+  {
+    "index": 3658,
+    "text": "To provide location-based services, AccuWeather and its partners and licensees utilize certain geographic tracking technologies that may collect, use, and/or share precise location data (such as GPS signals sent by a mobile device) or information that can be used to approximate a location (such as a cell ID), including the real-time geographic location of your computer or mobile device. This location data is collected anonymously in a form that does not personally identify you and is used by AccuWeather and its partners and licensees to provide and improve location-based products and services. By accepting AccuWeather's Privacy Statement and/or by using AccuWeather's products and/or services, you consent to use by AccuWeather and its Providers, partners and licensees of such geographic tracking technologies.",
+    "description": "The policy describes collection of the user's IP location data by ad networks, analytics services, or other third parties.",
+    "answer": "Correct",
+    "original_split": "test",
+    "explanation": "Entails the description via information that can be used to approximate a location utilized by third parties. The clause states that AccuWeather and third parties (\"its partners and licensees\") may collect precise location data (\"such as GPS signals\") or approximate location data (\"such as a cell ID\"). While it does not explicitly mention IP addresses or IP-derived location data, \"information that can be used to approximate a location\" is sufficiently specific and the example \"such as a cell ID\" indicates that the enumeration is not exhaustive."
+  },
+  {
+    "index": 3754,
+    "text": "We do not collect your IP address, device ID and type, your browser type and language, the operating system used by your device, access times, your mobile device's geographic location while our application is actively running.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect geographic location). The clause explicitly negates collection: \"We do not collect... your mobile device's geographic location while our application is actively running.\" Because it disclaims rather than asserts collection, it contradicts the description."
+  },
+  {
+    "index": 3791,
+    "text": "A. WHAT KIND OF INFORMATION WE COLLECT a. Personal Information. We do not collect Personal Information. \"Personal Information\" is information that identifies you or another person, which may be transmitted or received when you use an Application, the Services and/or the Site. Personal Information includes your geographic location information, names, physical addresses, email addresses, telephone, fax, SSN, information stored within your Device and other information you transmit or receive using an Application, the Service and/ or the Site which identifies you or another person. b. Non-personal identification. We may collect non-personal identification information about Users whenever they interact with our apps. Non-personal identification information may include the type of your phone and technical information about Users means of connection to our apps, such as the versions of phone model and other similar information. 1 Session and Usage Data. \"Session and Usage Data\" is information about your use of an Application, the Services and/or the Site and includes, without limitation, connection and service-related data submitted to us through your use of an Application, the Services or the Site. Session and Usage Data includes information relating to the connection request, server communication and data sharing, including network measurements, quality of service, and date, time and location of the bump. We also may aggregate Session and Usage data as described in Aggregate Information below. Please note that Session and Usage Data does not include any Personal Information nor does it include Content you may transmit or share through the use of an Application (such as photos, contacts, calendar appointments, etc.), the Services, or the Site. 2 Log Data. When you interact with us or use an Application, the Services or our Site, our systems may automatically collect your unique User Device number, the IP address, type of browser or operating system you use, and the dates and times of your use (\"Log Data\"). 3 Aggregate Information. \"Aggregate Information\" is data we collect about a group or category of services or Users from which individual User identities have been removed. In other words, information on how you use the Applications, the Services and the Site may be collected and combined with information about how others use the Applications, the Services and the Site, but no personally identifiable information will be included in the resulting Aggregate Information. Aggregate Information helps us understand trends in our Users' needs so that we can better consider new features or otherwise tailor the Applications, the Services and the Site.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect Personal Information, which it defines to include email addresses). Although the clause mentions \"email addresses,\" it does so solely to define \"Personal Information\" immediately after stating \"We do not collect Personal Information,\" and later reiterates that collected \"Session and Usage Data does not include any Personal Information.\" Thus, the clause explicitly negates email collection."
+  },
+  {
+    "index": 3808,
+    "text": "When using our NQ Family Guardian mobile application we will not collect a user's email address, passwords, display names, age ranges or mobile numbers.",
+    "description": "The policy describes collection of the user's password by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party will not collect passwords). The clause explicitly states that \"we will not collect a user's... passwords.\" Because collection is directly negated, it does not entail the description."
+  },
+  {
+    "index": 3810,
+    "text": "When using our NQ Family Guardian mobile application we will not collect a user's email address, passwords, display names, age ranges or mobile numbers.",
+    "description": "The policy describes collection of the user's age (including birth date and age range) by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party will not collect age ranges). The clause explicitly states that \"we will not collect a user's... age ranges.\" Because collection of age data is directly negated, it does not entail the description."
+  },
+  {
+    "index": 3836,
+    "text": "We will also not collect: Technical or other details about any device which you use to access the Services: Internet and/or network connection (including your IP address, Media Access Control (MAC), operating system, browser type or other software); hardware (including computer hardware or mobile model); mobile device details (including your mobile device type and number; mobile carrier details; and unique device identifier) or other technical details.",
+    "description": "The policy describes collection of the user's MAC address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party will not collect MAC addresses). The clause explicitly states \"We will also not collect... Media Access Control (MAC).\" Because collection of the user's MAC address is directly negated, it does not entail the description."
+  },
+  {
+    "index": 3851,
+    "text": "Log Data may include information such as a User's Internet Protocol (IP) address, browser type, operating system, the web page that a User was visiting before accessing our Services, the pages or features of our Services to which a User browsed and the time spent on those pages or features, search terms, the links on our Services that a User clicked on and other statistics. We do not use Log Data and do not engage third parties to analyze Log Data.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to an action and polarity mismatch (defines Log Data as including IP addresses and disclaims using or analyzing it, without stating it is collected). Although the clause defines \"Log Data\" as potentially including \"a User's Internet Protocol (IP) address,\" it never states that the party collects Log Data, stating only that \"We do not use Log Data and do not engage third parties to analyze Log Data.\" Because collection of IP addresses is never asserted, the clause does not entail the description."
+  },
+  {
+    "index": 3855,
+    "text": "We'll not collect information that can be used to identify you, such as your name, email address, postal address, phone number and credit card information (\"PII\").",
+    "description": "The policy describes collection of the user's phone number by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party will not collect phone numbers). The clause explicitly negates collection: \"We'll not collect information that can be used to identify you, such as your... phone number.\" Because collection of the user's phone number is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 3857,
+    "text": "We'll not collect certain information that can be used to identify you, such as your name, email address, postal address, phone number and credit card information (\"PII\"). It is not possible to use your login credentials from third-party social networking services such as Facebook or Twitter (each, an \"SNS Account\"). Thus, we won't be able to access and collect your name and email address and other PII that your privacy settings from any SNS Account.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party will not collect email addresses directly or via third-party SNS accounts). The clause explicitly states \"We'll not collect certain information that can be used to identify you, such as your... email address\" and adds that \"we won't be able to access and collect your name and email address\" from any SNS Account. Because collection of email addresses is directly negated, it does not entail the description."
+  },
+  {
+    "index": 3860,
+    "text": "We'll not collect certain information that can be used to identify you, such as your name, email address, postal address, phone number and credit card information (\"PII\"). It is not possible to use your login credentials from third-party social networking services such as Facebook or Twitter (each, an \"SNS Account\"). Thus, we won't be able to access and collect your name and email address and other PII that your privacy settings from any SNS Account.",
+    "description": "The policy describes receiving data from the Facebook single sign on service",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states third-party social networking login credentials such as Facebook cannot be used). The clause explicitly states that \"It is not possible to use your login credentials from third-party social networking services such as Facebook or Twitter\" and that the party \"won't be able to access and collect\" PII from any SNS Account. Because Facebook single sign-on and data receipt from it are directly negated, it contradicts the description."
+  },
+  {
+    "index": 3884,
+    "text": "We do not derive your approximate location from your IP address.",
+    "description": "The policy describes collection of the user's cell tower location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a data-type and polarity mismatch (only disclaims deriving approximate location from IP addresses, with no mention of cell tower location data). The clause only states \"We do not derive your approximate location from your IP address.\" It never mentions cell tower location data and negates rather than asserts location derivation, so it does not entail the description."
+  },
+  {
+    "index": 3885,
+    "text": "We do not derive your approximate location from your IP address.",
+    "description": "The policy describes collection of the user's IP location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not derive approximate location from IP addresses). The clause explicitly negates IP-based location derivation: \"We do not derive your approximate location from your IP address.\" Because it disclaims rather than asserts collection of IP location data, it contradicts the description."
+  },
+  {
+    "index": 3889,
+    "text": "When you use the Services for transportation or delivery, we do not collect precise location data. We also do not collect the precise location of your device when the app is running in the foreground or background.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect precise location data and asserts no other location collection). The clause explicitly states \"we do not collect precise location data\" during transportation or delivery and \"also do not collect the precise location of your device\" in the foreground or background. Because it only disclaims location collection and never states that any location data is collected, it does not entail the description."
+  },
+  {
+    "index": 3899,
+    "text": "Account Information In connection with your use of the Services, we do not collect any information that can be used to contact or identify you directly, such as your full name, email address, postal address or phone number (\"Personally Identifiable Information\" or \"PII\"). However, we may collect certain other information that you provide us, such as your nickname, if you use our Services as a guest. If you choose to create an account for your use of the Services through one of your third party social networking accounts (such as Facebook) (\"SNS Accounts\"), you may have to provide us with your username (or userID) so that your identity can be authenticated by the SNS Account. When the authentication is complete, we'll be able to link your account with the SNS Account and access certain information, such as your first name, SNS Account profile picture and SNS Account identification number. We don't receive or store passwords for any of your SNS Accounts.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect PII, specifically listing email address). The clause explicitly negates collection: \"we do not collect any information that can be used to contact or identify you directly, such as your... email address.\" Although it permits collecting a guest \"nickname\" or certain SNS account details (\"username (or userID),\" \"first name,\" \"SNS Account profile picture,\" and \"SNS Account identification number\"), it directly disclaims collecting email addresses and thus does not entail the description."
+  },
+  {
+    "index": 3904,
+    "text": "Data collected by companies that operate cookie-based exchanges to serve you with relevant advertising. Like other companies operating online, Expedia.com participates in cookie-based exchanges where anonymous information is collected about your browsing behavior through cookies and other technologies and segmented into different topics of interest (such as travel). These topics of interest are then shared with third parties, including advertisers and ad networks, so they can tailor advertisements to your apparent interests. We do not share personal information (such as your email address) with these companies and we do not permit these companies to collect any such information about you on our site. Please click here to learn more about cookie-based exchanges, including how to access information about the topics of interest associated with cookies on your computer and how to decline participation in these programs.",
+    "description": "The policy describes collection of the user's e-mail by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states third-party ad companies are not shared personal information such as email addresses and are not permitted to collect it). Although the clause mentions third-party \"advertisers and ad networks\" collecting anonymous browsing behavior via cookies, it explicitly states \"We do not share personal information (such as your email address) with these companies and we do not permit these companies to collect any such information about you on our site.\" Because third-party email collection is directly negated, it contradicts the description."
+  },
+  {
+    "index": 3906,
+    "text": "We do not collect information such as (a) IP addresses, unique device identifiers (e.g. IDFA or other device IDs on Apple devices like the iPhone, iPad and iPod Touch), or other information about your mobile phone or other mobile device(s) browser types, browser language, operating system, the state or country from which you accessed the Services will be collected ...",
+    "description": "The policy describes collection of the user's ad ID (such as the Google Ad ID) by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect unique device identifiers such as IDFA). Despite the trailing grammatical artifact (\"...will be collected ...\"), the clause's governing statement explicitly negates collection: \"We do not collect information such as... unique device identifiers (e.g. IDFA or other device IDs on Apple devices...).\" Because advertising identifiers are directly disclaimed rather than collected, it does not entail the description."
+  },
+  {
+    "index": 3925,
+    "text": "You cannot sign in to your Viber account through third-party social media sites like Facebook or Twitter.",
+    "description": "The policy describes receiving data from the Facebook single sign on service",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states users cannot sign in through Facebook). The clause explicitly negates third-party social sign-in: \"You cannot sign in to your Viber account through third-party social media sites like Facebook or Twitter.\" Because Facebook single sign-on is explicitly unavailable rather than used to receive data, the clause contradicts the description."
+  },
+  {
+    "index": 3959,
+    "text": "PSafe does not collect information, such as the user's IP address(es), the \"IMEIMD5\" of the device, Google Advertising ID, the version of Android on the device, device information (such as model and/or device name, processor ID or serial number (MD5), SIM vendor and MCC), codes that indicate the country and language of the device (or applications), and Android ID.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states PSafe does not collect IP addresses). The clause explicitly negates collection: \"PSafe does not collect information, such as the user's IP address(es).\" Because collection of the user's IP address is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 3960,
+    "text": "PSafe does not collect information, such as the user's IP address(es), the \"IMEIMD5\" of the device, Google Advertising ID, the version of Android on the device, device information (such as model and/or device name, processor ID or serial number (MD5), SIM vendor and MCC), codes that indicate the country and language of the device (or applications), and Android ID.",
+    "description": "The policy describes collection of the user's SIM serial number by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity and data-type mismatch (explicitly disclaims collection of the listed items and mentions SIM vendor, MCC, and device/processor serial number rather than SIM serial number). First, the clause explicitly negates collection (\"PSafe does not collect information...\"). Second, even within the disclaimed list, it refers to \"processor ID or serial number (MD5), SIM vendor and MCC\" rather than a SIM card's serial number (ICCID). Because collection is negated and SIM serial number is not mentioned, it does not entail the description."
+  },
+  {
+    "index": 3967,
+    "text": "The Services are also not tracking your device's precise geolocation and do not respond to beacons or inaudible signals sent to your device's microphone.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the Services are not tracking precise geolocation and asserts no other location collection). The clause explicitly states \"The Services are also not tracking your device's precise geolocation\" and does not describe collecting any other location data. Because it disclaims rather than asserts location collection, it does not entail the description."
+  },
+  {
+    "index": 3995,
+    "text": "We do not collect country and/or city information.",
+    "description": "The policy describes collection of the user's city by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect city information). The clause explicitly negates collection: \"We do not collect country and/or city information.\" Because collection of the user's city is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4000,
+    "text": "We do not obtain your MAC address and/or device identifier information.",
+    "description": "The policy describes collection of the user's device ID (such as the Android ID) by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not obtain device identifier information). The clause explicitly negates collection: \"We do not obtain your MAC address and/or device identifier information.\" Because obtaining device identifiers is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4012,
+    "text": "We don't collect your precise geolocation data (which includes the device's cellular, Wi-Fi, Global Positioning System (GPS) networks and/or Bluetooth information).",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect precise geolocation data and asserts no other location collection). The clause explicitly negates collection: \"We don't collect your precise geolocation data (which includes the device's cellular, Wi-Fi, Global Positioning System (GPS) networks and/or Bluetooth information).\" Because it only disclaims location collection and never asserts collection of any location data, it does not entail the description."
+  },
+  {
+    "index": 4014,
+    "text": "We don't collect your precise geolocation data (which includes the device's cellular, Wi-Fi, Global Positioning System (GPS) networks and/or Bluetooth information).",
+    "description": "The policy describes collection of the user's Bluetooth location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect precise geolocation data, which it defines to include Bluetooth information). The clause explicitly states \"We don't collect your precise geolocation data (which includes... Bluetooth information).\" Because collection of Bluetooth location data is directly negated, it contradicts the description."
+  },
+  {
+    "index": 4016,
+    "text": "We don't collect your precise geolocation data (which includes the device's cellular, Wi-Fi, Global Positioning System (GPS) networks and/or Bluetooth information).",
+    "description": "The policy describes collection of the user's cell tower location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect precise geolocation data, which it defines to include cellular network information). The clause explicitly states \"We don't collect your precise geolocation data (which includes the device's cellular... networks).\" Because collection of cellular location data is directly negated, it contradicts the description."
+  },
+  {
+    "index": 4017,
+    "text": "We don't collect your precise geolocation data (which includes the device's cellular, Wi-Fi, Global Positioning System (GPS) networks and/or Bluetooth information).",
+    "description": "The policy describes collection of the user's cell tower location data by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity and party mismatch (explicitly disclaims first-party collection of cellular geolocation data and makes no mention of third parties). The clause explicitly negates collection by the first party (\"We don't collect your precise geolocation data (which includes the device's cellular... networks)\") and never mentions ad networks, analytics services, or other third parties. Because collection is both disclaimed and attributed only to the first party, it does not entail the description."
+  },
+  {
+    "index": 4043,
+    "text": "For example, if you use the iOS platform then Advertiser IDs (also known as \"IDFAs\" if you have an Apple device or \"Android Ad IDs\" if you have an Android device) may are not collected. Other identifiers not collected include IP addresses, OpenUDID, Session ID, ODIn1, iOS Vendor IDs, MAC addresses, IMEI, Android ID for Android platform, and ODIN1 for OS X (together with the IDFAs, the \"App Identifiers\"). ... Apalon doesn't use the Google Analytics tool Firebase. App Identifiers and other Information which Apalon does not gather are neither provided to Google.",
+    "description": "The policy describes collection of the user's unspecified identifiers by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states identifiers are not collected by Apalon and are neither used with Firebase nor provided to Google). Despite the grammatical typo (\"may are not collected\"), the clause explicitly negates collection of device and app identifiers—listing Advertiser IDs, IP addresses, OpenUDID, Session ID, ODIn1, iOS Vendor IDs, MAC addresses, IMEI, and Android ID under \"Other identifiers not collected.\" It further states that \"Apalon doesn't use the Google Analytics tool Firebase\" and that \"App Identifiers and other Information which Apalon does not gather are neither provided to Google.\" Because both first-party collection and third-party analytics/Google provision of identifiers are directly disclaimed, it does not entail the description."
+  },
+  {
+    "index": 4048,
+    "text": "For example, if you use the iOS platform then Advertiser IDs (also known as \"IDFAs\" if you have an Apple device or \"Android Ad IDs\" if you have an Android device) may are not collected. Other identifiers not collected include IP addresses, OpenUDID, Session ID, ODIn1, iOS Vendor IDs, MAC addresses, IMEI, Android ID for Android platform, and ODIN1 for OS X (together with the IDFAs, the \"App Identifiers\"). ... Apalon doesn't use the Google Analytics tool Firebase. App Identifiers and other Information which Apalon does not gather are neither provided to Google.",
+    "description": "The policy describes collection of the user's MAC address by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states MAC addresses are not collected and are not provided to Google). The clause explicitly lists \"MAC addresses\" among \"Other identifiers not collected\" and states that \"Apalon doesn't use the Google Analytics tool Firebase\" and that \"App Identifiers and other Information which Apalon does not gather are neither provided to Google.\" Because collection and third-party sharing of MAC addresses are directly negated, it contradicts the description."
+  },
+  {
+    "index": 4065,
+    "text": "In our role of delivering targeted advertisements, Camfrog plays the middleman. Advertisers give us advertisements and tell us the type of audience they want to reach (for example, males over 35 years old). Camfrog displays the advertisement to users meeting the specified criteria. In this process, the advertiser never has access to individual user information. This kind of advertisement targeting is done with banner ads as well as promotional email through Camfrog and its affiliates. You will only receive special offers via email from Camfrog if you have indicated in your account preferences, or at some other time, that you would like to receive them.",
+    "description": "The policy describes collection of the user's age (including birth date and age range) by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a party and polarity mismatch (advertisers specify age targeting criteria to Camfrog, and the clause explicitly states the advertiser never has access to individual user information). Although the clause mentions an age range as a targeting example (\"for example, males over 35 years old\"), it explains that Camfrog acts as a \"middleman\" that matches ads to users while explicitly stating that \"In this process, the advertiser never has access to individual user information.\" Because third-party advertisers only supply targeting criteria and are barred from accessing user data, the clause does not entail third-party collection of the user's age."
+  },
+  {
+    "index": 4091,
+    "text": "The Users' personal data include: family status, date of birth, native city, family relations, home address, education details. Our app does not collect Users' personal data.",
+    "description": "The policy describes collection of the user's city by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the app does not collect Users' personal data, which it defines to include native city). Although the first sentence defines \"Users' personal data\" to include \"native city,\" the second sentence explicitly negates collection: \"Our app does not collect Users' personal data.\" Because collection of personal data—and therefore the user's city—is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4113,
+    "text": "Google Adsense Some of the ads may be served by Google. Google's use of the DART cookie enables it to serve ads to Users based on their visit to our Site and other sites on the Internet. DART uses \"non personally identifiable information\" and does NOT track personal information about you, such as your name, email address, physical address, etc. You may opt out of the use of the DART cookie by visiting the Google ad and content network privacy policy at http://www.google.com/privacy_ads.html",
+    "description": "The policy describes collection of the user's e-mail by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states Google's DART cookie does not track personal information such as email addresses). Although the clause discusses a third-party ad network (\"Google Adsense\" and Google's DART cookie), it explicitly negates collection of email addresses: \"DART uses 'non personally identifiable information' and does NOT track personal information about you, such as your name, email address, physical address, etc.\" Because third-party tracking or collection of the user's email address is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4133,
+    "text": "Navigation Home Laserbreak Lite Laserbreak 2 Escape Renegades Contact Blog Navigation Privacy Laserbreak Application Privacy Policy Information Collection We will not (and will not allow any third party to) use the Service to track, collect or upload any data that personally identifies an individual (such as a name, email address or billing information). We will have and abide by all applicable laws and regulations relating to the collection of information from Visitors.",
+    "description": "The policy describes collection of the user's e-mail by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party will not track, collect, or upload personally identifying data such as email addresses). The clause explicitly negates collection: \"We will not (and will not allow any third party to) use the Service to track, collect or upload any data that personally identifies an individual (such as a name, email address or billing information).\" Because collection of the user's email address is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4137,
+    "text": "We don't use either your personally identifiable information nor certain non-personally-identifiable information (such as anonymous User usage data, cookies, IP addresses, browser type, clickstream data, transaction history).",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not use IP addresses and asserts no collection of them). The clause explicitly negates use of IP addresses: \"We don't use either your personally identifiable information nor certain non-personally-identifiable information (such as... IP addresses...).\" Because it disclaims using IP addresses and never states that the party collects them, it does not entail the description."
+  },
+  {
+    "index": 4148,
+    "text": "Our servers (which are not hosted by a third party service provider) are not collecting information from you, including your browser type, operating system, IP address, domain name, and/or a date/time stamp for your visit.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party's servers are not collecting IP addresses). The clause explicitly negates collection: \"Our servers (which are not hosted by a third party service provider) are not collecting information from you, including your... IP address.\" Because collection of the user's IP address is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4151,
+    "text": "MoboTap is not collecting Personal Information about you. The types of Personal Information not collected will vary depending on the activity. The information may include: (i) your name, (ii) mailing address, and (iii) telephone number",
+    "description": "The policy describes collection of the user's postal address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states MoboTap is not collecting Personal Information, listing mailing address among the types not collected). The clause explicitly negates collection: \"MoboTap is not collecting Personal Information about you,\" and specifies that \"The types of Personal Information not collected... may include: (i) your name, (ii) mailing address...\" Because collection of the user's postal/mailing address is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4153,
+    "text": "No sharing of your e-mail or phone number with third parties for advertising happens at any time.",
+    "description": "The policy describes collection of the user's e-mail by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states no sharing of the user's email with third parties for advertising ever occurs). The clause explicitly negates providing the user's email address to third parties for advertising: \"No sharing of your e-mail or phone number with third parties for advertising happens at any time.\" Because it disclaims third-party disclosure for advertising and describes no collection of the user's email by ad networks, analytics services, or other third parties, it does not entail the description."
+  },
+  {
+    "index": 4175,
+    "text": "These third parties are not able to obtain anonymous information about other applications you've downloaded to your mobile device, the mobile websites you visit, your non-precise location information (e.g., your zipcode), and other non- precise location information.",
+    "description": "The policy describes collection of the user's cell tower location data by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity and data-type mismatch (explicitly states third parties are not able to obtain non-precise location information and makes no mention of cell tower location data). The clause explicitly negates third-party acquisition of location data: \"These third parties are not able to obtain... your non-precise location information (e.g., your zipcode), and other non- precise location information.\" Furthermore, it makes no specific mention of cell tower location data. Because third-party collection is disclaimed and cell tower data is unmentioned, it does not entail the description."
+  },
+  {
+    "index": 4181,
+    "text": "When you visit the mobile application, we are not using GPS technology (or other similar technology). We do not receive your current location or the city you are located. We will not allow other users or partners to obtain your current location either.",
+    "description": "The policy describes collection of the user's city by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not receive the city in which the user is located). The clause explicitly negates collection of the user's city: \"We do not receive your current location or the city you are located.\" Because receiving or collecting the user's city is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4188,
+    "text": "No use of Cookies - or of other tracking tools - by this Application or by the owners of third party services used by this Application.",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states there is no use of cookies or other tracking tools by third-party service owners). The clause explicitly negates the use of cookies and tracking technologies by third parties: \"No use of Cookies - or of other tracking tools - by this Application or by the owners of third party services used by this Application.\" Because third-party use or collection of cookie identifiers is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4207,
+    "text": "Scan is not collecting, using and sharing location data with ad providers, including the precise geographic location of your mobile device.",
+    "description": "The policy describes collection of the user's WiFi location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity and data-type mismatch (explicitly states Scan is not collecting location data and makes no mention of WiFi location data). The clause explicitly negates collection of location data: \"Scan is not collecting, using and sharing location data with ad providers, including the precise geographic location of your mobile device.\" Moreover, it never specifically mentions WiFi location data. Because location collection is disclaimed and WiFi location data is unmentioned, it does not entail the description."
+  },
+  {
+    "index": 4212,
+    "text": "When you download or use apps created by Amazon or our subsidiaries, we do not receive information about your location and your mobile device, that is, the unique identifier for your device.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not receive information about the user's location). The clause explicitly negates receipt of location information: \"When you download or use apps created by Amazon or our subsidiaries, we do not receive information about your location and your mobile device...\" Because receiving or collecting location data is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4222,
+    "text": "A. WHAT KIND OF INFORMATION WE COLLECT a. Personal Information. We do not collect Personal Information. \"Personal Information\" is information that identifies you or another person, which may be transmitted or received when you use an Application, the Services and/or the Site. ion includes your names, physical addresses, email addresses, telephone, fax, SSN, information stored within your Device and other information you transmit or receive using an Application, the Service and or the Site which identifies you or another person.",
+    "description": "The policy describes collection of the user's postal address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not collect Personal Information, which it defines to include physical addresses). Although the excerpt (despite the text truncation \"ion includes...\") defines \"Personal Information\" to include \"physical addresses,\" the governing statement immediately preceding that definition explicitly negates collection: \"We do not collect Personal Information.\" Because collection of physical/postal addresses is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4248,
+    "text": "We never collect: Device information-such as your hardware model, IMEI number and other unique device identifiers, MAC address, IP address, operating system version, and settings of the device you use to access the Services.",
+    "description": "The policy describes collection of the user's IMEI (International Mobile Equipment Identity) by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party never collects IMEI numbers). The clause explicitly negates collection: \"We never collect: Device information-such as your hardware model, IMEI number and other unique device identifiers...\" Because collection of the user's IMEI is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4254,
+    "text": "We and certain third parties never use web beacons.",
+    "description": "The policy describes collection of the user's HTTP cookies, flash cookies, pixel tags, or similar identifiers by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states third parties never use web beacons). The clause explicitly negates third-party use of web beacons (pixel tags): \"We and certain third parties never use web beacons.\" Because third-party use or collection via pixel tags/web beacons is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4255,
+    "text": "Please note that when you watch a video or access applications or content provided by a third-party, that provider does not collect or receive information about your SmartTV (e.g., its IP address and device identifiers), the requested transaction (e.g., your request to buy or rent the video), or your use of the application or service.",
+    "description": "The policy describes collection of the user's device ID (such as the Android ID) by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the third-party provider does not collect or receive device identifiers). The clause explicitly negates third-party collection: \"when you watch a video or access applications or content provided by a third-party, that provider does not collect or receive information about your SmartTV (e.g., its IP address and device identifiers).\" Because third-party collection of device identifiers is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4262,
+    "text": "When you use a Samsung service we never receive your device's hardware model, IMEI number and other unique device identifiers, MAC address, IP address, operating system version, and settings.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states Samsung never receives the user's IP address). The clause explicitly negates receipt of the user's IP address: \"When you use a Samsung service we never receive your device's... IP address.\" Because receiving or collecting the IP address is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4264,
+    "text": "We will engage third party providers to assist with the collection, storage and segmentation of Online Data; and the providers are required to maintain the confidentiality of this information. These efforts do not result in the collection of personally identifiable information such as name or address; and we do not intentionally collect data that we consider to be sensitive, such as financial, health, or medical information or data concerning racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, or sex life. Except as may be set forth elsewhere in this Privacy Policy, this Online Data is retained for not more than 180 days after which it shall expire. However, the 180 day period may commence again if the same user subsequently visits one of our sites or a partner's site.",
+    "description": "The policy describes collection of the user's postal address by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states third-party data collection efforts do not result in the collection of personally identifiable information such as an address). Although the clause mentions engaging \"third party providers to assist with the collection, storage and segmentation of Online Data,\" it explicitly negates collection of the user's address: \"These efforts do not result in the collection of personally identifiable information such as name or address.\" Because collection of postal or physical addresses is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4284,
+    "text": "As we do not collect any Personal or Non-Personal Information about you, we can't store, use or disclose it. Third-party services",
+    "description": "The policy describes collection of the user's phone number by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity and data-type mismatch (explicitly states the party does not collect any personal or non-personal information and never mentions phone numbers). The clause explicitly negates all data collection by the first party: \"As we do not collect any Personal or Non-Personal Information about you, we can't store, use or disclose it.\" Furthermore, it makes no mention of phone numbers. Because data collection is broadly disclaimed and phone numbers are unmentioned, it does not entail the description."
+  },
+  {
+    "index": 4292,
+    "text": "User IP addresses are not collected by Psiphon servers in the normal course of operation. Psiphon does not require user accounts, so, by default, there is no collection of email addresses, usernames, or passwords.",
+    "description": "The policy describes collection of the user's IP address by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states user IP addresses are not collected by Psiphon servers in the normal course of operation). The clause explicitly negates IP address collection: \"User IP addresses are not collected by Psiphon servers in the normal course of operation.\" Although the qualifier \"in the normal course of operation\" leaves open exceptional circumstances not described in the text, the clause disclaims rather than asserts collection of user IP addresses and therefore does not entail the description."
+  },
+  {
+    "index": 4294,
+    "text": "If you have enabled Signal Flare, it will not collect location information.",
+    "description": "The policy describes collection of the user's unspecified location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states Signal Flare will not collect location information). The clause explicitly negates location collection: \"If you have enabled Signal Flare, it will not collect location information.\" Because collection of location data is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4309,
+    "text": "Some features we offer work better if we know what area you are in. However, Lookout does not collect location information. We do not receive it from your mobile device, cell towers, or Wi-Fi hotspots.",
+    "description": "The policy describes collection of the user's cell tower location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states Lookout does not collect or receive location information from cell towers). The clause explicitly negates collection and receipt of cell tower location data: \"However, Lookout does not collect location information. We do not receive it from your mobile device, cell towers, or Wi-Fi hotspots.\" Because cell tower location collection is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4317,
+    "text": "We do not offer functionality to import your contacts and store your contacts names and email addresses or their mobile number.",
+    "description": "The policy describes collection of contact data from a user's address book on the phone by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states the party does not offer functionality to import or store the user's contacts). The clause explicitly negates collecting or importing address book contacts: \"We do not offer functionality to import your contacts and store your contacts names and email addresses or their mobile number.\" Because contact-list collection is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4323,
+    "text": "When you access Badoo or play our games we do not collect or share with ad networks your contact information, information about your computer system, or mobile device and statistical data about how you play our games.",
+    "description": "The policy describes collection of unspecified contact data by ad networks, analytics services, or other third parties.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity mismatch (explicitly states contact information is not collected or shared with ad networks). The clause explicitly negates both collection and sharing of contact information with third-party ad networks: \"When you access Badoo or play our games we do not collect or share with ad networks your contact information...\" Because third-party receipt or collection of contact data is directly disclaimed, it contradicts the description."
+  },
+  {
+    "index": 4340,
+    "text": "We do not use or collect your precise geographic location.",
+    "description": "The policy describes collection of the user's WiFi location data by a party to the contract.",
+    "answer": "Incorrect",
+    "original_split": "test",
+    "explanation": "Does not entail the description due to a polarity and data-type mismatch (explicitly states the party does not use or collect precise geographic location and makes no mention of WiFi location data). The clause explicitly negates collection of precise location data: \"We do not use or collect your precise geographic location.\" Moreover, it makes no specific mention of WiFi location data. Because location collection is disclaimed and WiFi location data is unmentioned, it does not entail the description."
+  }
+]

@@ -116,6 +116,7 @@ See [issue #17](https://github.com/xai-privacy/analysis-framework/issues/17) for
 - `LegalBench_privacy_policy_entailment_test.tsv` and `LegalBench_privacy_policy_entailment_train.tsv` are the original `train.tsv` and `test.tsv` files from LegalBench’s [privacy policy entailment task](https://huggingface.co/datasets/nguha/legalbench/tree/main/data/privacy_policy_entailment).
 - `LegalBench_legal_reasoning_causality_cleaned.json` and `LegalBench_privacy_policy_entailment_cleaned.json` merge the train and test files of each task into one file, renumber `index` from 0, and clean the text. They are made by `fine_tuning/jun/legalbench/clean_legalbench.py`. See [issue #33](https://github.com/xai-privacy/analysis-framework/issues/33).
 - `LegalBench_legal_reasoning_causality_cleaned_baseline.json` and `LegalBench_privacy_policy_entailment_cleaned_baseline.json` are `answer`-free baseline inputs derived from the corresponding cleaned files. `LegalBench_privacy_policy_entailment_cleaned_baseline.json` contains a random sample of 108 questions from the original 4,341 questions.
+- `LegalBench_legal_reasoning_causality_cleaned_baseline_with_explanations.json` and `LegalBench_privacy_policy_entailment_cleaned_baseline_with_explanations.json` are based on `LegalBench_legal_reasoning_causality_cleaned_baseline.json` and `LegalBench_privacy_policy_entailment_cleaned_baseline.json`, respectively. They contain `answer`s and `explanation`s, the latter of which were generated with the help of Google Gemini (4 Neon, Deeper analysis, Thinking level Medium and 4 Hydrogen, Everyday help, Thinking level High) from November 30, 2026 to December 2, 2026 and expert-verified as the original benchmarks did not contain any explanations.
 - `LegalBench_legal_reasoning_causality_train_test_split.json` and `LegalBench_privacy_policy_entailment_balanced_train_test_split.json` contain the question IDs for the train/test split for the fine-tuning condition. See below for more details.
 
 ### 3.2 Contents
@@ -137,7 +138,7 @@ The baseline files retain the task inputs and `index`, plus `original_split` for
 
 ### 3.3 Changes applied
 
-Answers were never changed. Counts are records changed, after duplicates were dropped. `fine_tuning/jun/legalbench/legalbench_cleaning_log.json` lists the indices for every change, and `fine_tuning/jun/legalbench/legalbench_review_desk.html` shows each record before and after cleaning.
+Counts are records changed, after duplicates were dropped. `fine_tuning/jun/legalbench/legalbench_cleaning_log.json` lists the indices for every change, and `fine_tuning/jun/legalbench/legalbench_review_desk.html` shows each record before and after cleaning.
 
 Causality (`text`):
 
@@ -160,6 +161,20 @@ Duplicates dropped (each had the same answer as the record that was kept):
 
 Every output record was compared word by word with its source TSV row; the only differences are the ones listed above. The review desk runs the same cleaning in the browser and gives byte-identical output.
 
+`LegalBench_privacy_policy_entailment_cleaned_baseline_with_explanations.json` contains the following corrections:
+
+- Question `index` 112: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 126: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 134: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 423: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 899: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 906: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 1722: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 1735: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 2417: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 2623: changed `answer` value from "Correct" to "Incorrect"
+- Question `index` 3020: changed `answer` value from "Correct" to "Incorrect"
+
 ### 3.4 Notes for experiments
 
 - **Train rows are LegalBench’s few-shot examples.** Each task’s `base_prompt.txt` in the [LegalBench repo](https://github.com/HazyResearch/legalbench) is an instruction, a fixed set of solved examples and a slot for the excerpt being evaluated. The solved examples are the train rows (4 for causality, 8 for privacy policy entailment, which are 4 clauses with 2 descriptions each), in the same order and with the same answers. If a one-shot prompt uses one of these rows as its example, that row should not also be scored. Filter on `original_split`.
@@ -177,7 +192,7 @@ For all experiments we apply a 70%/30% train/test split with questions randomly 
 | MBE-exam-questions                   | 441 (sample of 1,280)    | 308                      | 133                     |
 | - Criminal_law                       | 222                      | 155                      | 67                      |
 | - Evidence                           | 219                      | 153                      | 66                      |
-| LegalBench_legal_reasoning_causality | 58                       | 41                       | 17                      |
+| LegalBench_legal_reasoning_causality | 58                       | 40                       | 18                      |
 | LegalBench_privacy_policy_entailment | 108 (sample of 4,341)    | 76                       | 32                      |
 
 For the MBE-exam-questions benchmark we randomly selected two domains, `Criminal_law` and `Evidence` (441 of 1,280 total MBE-exam-questions), from all available domains because we believe that two domains are sufficient for identifying the different types of legal reasoning errors that could occur. We are not interested in domain-specific errors. The train/test split is stratified separately for each domain.
