@@ -194,6 +194,11 @@ def main() -> int:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--format-hint", action="store_true")
     parser.add_argument(
+        "--multi-gpu",
+        action="store_true",
+        help="automatically shard model layers across visible GPUs",
+    )
+    parser.add_argument(
         "--disable-thinking",
         action="store_true",
         help="disable Qwen3 thinking mode in the tokenizer chat template",
@@ -234,7 +239,9 @@ def main() -> int:
 
     import torch
 
-    model, tokenizer, _ = load_cuda_model(args.model, adapter_path)
+    model, tokenizer, _ = load_cuda_model(
+        args.model, adapter_path, multi_gpu=args.multi_gpu
+    )
     model.eval()
     device = getattr(
         model, "device", torch.device("cuda" if torch.cuda.is_available() else "cpu")
