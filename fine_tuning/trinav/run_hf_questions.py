@@ -169,6 +169,11 @@ def main() -> int:
         help="disable Qwen3 thinking mode in the tokenizer chat template",
     )
     parser.add_argument(
+        "--multi-gpu",
+        action="store_true",
+        help="automatically shard model layers across visible GPUs",
+    )
+    parser.add_argument(
         "--all-data",
         action="store_true",
         help="run a complete baseline JSON dataset; base model only",
@@ -232,7 +237,9 @@ def main() -> int:
 
     import torch
 
-    model, tokenizer, _ = load_cuda_model(args.model, adapter_path)
+    model, tokenizer, _ = load_cuda_model(
+        args.model, adapter_path, multi_gpu=args.multi_gpu
+    )
     model.eval()
     device = getattr(
         model, "device", torch.device("cuda" if torch.cuda.is_available() else "cpu")

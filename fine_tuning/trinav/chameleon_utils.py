@@ -156,7 +156,12 @@ def get_lora_target_modules(model) -> list[str]:
     return ["q_proj", "v_proj"]
 
 
-def load_cuda_model(model_id: str, adapter_path: str | None = None):
+def load_cuda_model(
+    model_id: str,
+    adapter_path: str | None = None,
+    *,
+    multi_gpu: bool = False,
+):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -187,11 +192,12 @@ def load_cuda_model(model_id: str, adapter_path: str | None = None):
         bnb_4bit_use_double_quant=True,
         bnb_4bit_compute_dtype=compute_dtype,
     )
+    device_map = "auto" if multi_gpu else {"": torch.cuda.current_device()}
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         quantization_config=quantization,
         torch_dtype=compute_dtype,
-        device_map={"": torch.cuda.current_device()},
+        device_map=device_map,
         low_cpu_mem_usage=True,
     )
 

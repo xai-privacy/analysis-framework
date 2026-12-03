@@ -276,6 +276,18 @@ python -m pip install -U "jinja2>=3.1.6,<4"
 
 Jinja2 is also pinned in `requirements-chameleon.txt` for new installations.
 
+#### Troubleshooting SentencePiece tokenizer errors
+
+Some models, including SaulLM, need SentencePiece and Protocol Buffers to
+convert their tokenizer. Install both in the active environment if tokenizer
+loading reports either library missing:
+
+```bash
+python -m pip install --upgrade "sentencepiece>=0.2,<1" "protobuf>=7.36.1,<8"
+```
+
+Both are included in `requirements-chameleon.txt` for new installations.
+
 ## MBE Dataset
 
 The MBE split is kept separate under `fine_tuning/trinav/mbe/data/`. It uses
@@ -589,17 +601,42 @@ python run_hf_legalbench.py \
 The adapter runner uses only the official test rows. Outputs are for
 prompt/response inspection only, not checkpoint selection.
 
-### Accelerating Parallel Testing with `CUDA_VISIBLE_DEVICES`
+### Using Multiple GPUs for Inference
 
-On multi-GPU machines, running multiple test jobs without device isolation causes them to default to GPU `0`, leading to resource contention or CUDA Out-Of-Memory (OOM) errors while leaving secondary GPUs idle. Check this using `nvidia-smi` if any GPU is idle.
-
-You can use the `CUDA_VISIBLE_DEVICES` environment variable to restrict each process to a specific GPU and run independent test runs in parallel:
+The three inference runners use one GPU by default. If the quantized model
+weights and inference memory do not fit on one GPU, add `--multi-gpu` to
+automatically dispatch model layers across the GPUs visible to the process:
 
 ```bash
-# Terminal 1: Pin first run to GPU 0
-export CUDA_VISIBLE_DEVICES=0
-python <command>
+CUDA_VISIBLE_DEVICES=2,3 python run_hf_questions.py \
+	--input benchmarks/LEET_Arg_Questions_cleaned_and_rationale_by_statement_baseline.json \
+	--split data/split.json \
+	--all-data \
+	--prompt-type baseline \
+	--model Qwen/Qwen3-4B \
+	--multi-gpu \
+	--run-name qwen3-multi-gpu
+```
 
-# Terminal 2: Pin second run to GPU 1
-export CUDA_VISIBLE_DEVICES=1
-python <command>
+The same `--multi-gpu` option is available in `run_hf_mbe.py` and
+`run_hf_legalbench.py`. `device_map="auto"` places layers across available
+devices; Transformers and PyTorch honor `CUDA_VISIBLE_DEVICES`, so only the
+listed GPUs are used, in the order listed. For example, `CUDA_VISIBLE_DEVICES=2,3`
+makes physical GPUs 2 and 3 visible to the process as devices 0 and 1.
+Without `CUDA_VISIBLE_DEVICES`, all GPUs available to the process may be used.
+When updating a VM, copy `chameleon_utils.py` along with the runners; it defines
+the shared loader that accepts `multi_gpu`.
+The model still needs enough combined memory for its weights, activations, and
+generation cache; sharding does not guarantee that every out-of-memory
+condition can be avoided. This option applies to inference only, not
+fine-tuning.
+
+To run independent jobs in parallel instead, assign each process a separate
+GPU with `CUDA_VISIBLE_DEVICES` and omit `--multi-gpu`, avoiding contention:
+
+```bash
+# Terminal 1
+CUDA_VISIBLE_DEVICES=0 python run_hf_questions.py <arguments>
+
+# Terminal 2
+CUDA_VISIBLE_DEVICES=1 python run_hf_mbe.py <arguments>
