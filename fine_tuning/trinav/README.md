@@ -117,7 +117,9 @@ MBE, and LegalBench.
 Existing reports are not updated automatically; rerun with `--overwrite` (or
 use a new `--run-name`) to regenerate them with the current format.
 
-Run the base model over the complete LEET-Arg baseline dataset:
+Base-model baseline and CoT runs process every row in the supplied input file
+in file order. They do not read `split.json`, filter on split labels, or require
+`--all-data`. The `--split` argument is only used for adapter evaluation.
 
 Built-in baseline and CoT prompt templates include a `{question}` placeholder.
 The runner fills it from the `question` field in the JSON file. Use
@@ -127,8 +129,6 @@ and CoT prompts already include the answer format:
 ```bash
 python run_hf_questions.py \
 	--input benchmarks/LEET_Arg_Questions_cleaned_and_rationale_by_statement_baseline.json \
-	--split data/split.json \
-	--all-data \
 	--prompt-type baseline \
 	--model Qwen/Qwen3-4B \
 	--run-name qwen3-base \
@@ -142,9 +142,10 @@ custom prompt template. `--prompt` and `--prompt-type` cannot be used together.
 For Qwen3, add `--disable-thinking` to either command to turn off the model's
 thinking mode via its chat template. Thinking remains enabled by default.
 
-The runner fills the prompt template with the `question` field from the JSON
-baseline file. The `--all-data` option is for complete base-model baseline runs
-only. For final-test adapter runs, omit it and pass the final-test ID list.
+The runner fills the prompt template with the `question` field from each input
+record. For final-test adapter runs, use `--adapter-path`, `--split`, and
+optionally `--test-ids`; those runs retain the training/validation overlap
+guard.
 Existing `results.json` files are not resumed; use a new `--run-name` or pass
 `--overwrite` to replace one. Do not use final-test outputs to choose training
 steps or adapters; use validation loss for those decisions.
@@ -375,8 +376,6 @@ question and option placeholders from each baseline record.
 ```bash
 python run_hf_mbe.py \
 	--input benchmarks/MBE-exam-questions_distilled_dataset_cleaned_baseline.json \
-	--split mbe/data/split.json \
-	--all-data \
 	--prompt-type baseline \
 	--model Qwen/Qwen3-4B \
 	--run-name mbe-qwen3-base \
@@ -392,6 +391,9 @@ same prompt type and hint settings when comparing runs. For example, replace
 `--prompt-type baseline` with `--prompt-type cot` for an MBE CoT run.
 For Qwen3, add `--disable-thinking` to either run to disable thinking through
 the tokenizer chat template; it is enabled by default.
+Base-model baseline and CoT runs process every row in the supplied input file
+in file order, without reading `split.json` or checking train/test labels. The
+split is used only for adapter test runs.
 
 Fine-tune on the training data, using validation loss to select the adapter:
 
@@ -464,8 +466,8 @@ outputs for checkpoint selection.
 ## LegalBench Baseline, CoT, and Fine-Tuning
 
 The LegalBench workflow supports `legal_reasoning_causality` and
-`privacy_policy_entailment`. Base-model baseline and CoT runs process all rows
-in index order starting at question 0, ignoring the `original_split` field.
+`privacy_policy_entailment`. Base-model baseline and CoT runs process every row
+in the supplied input file's order, ignoring the `original_split` field.
 Fine-tuned adapter runs continue to use only official test rows. The runner
 saves the rendered input and raw model response without printing per-question
 output, parsing labels, or calculating accuracy. `--prompt-type cot` selects
@@ -492,8 +494,8 @@ scp -i fine_tuning/karimm_lease1.pem \
 	cc@129.114.108.191:~/xai/trinav/
 ```
 
-Run baseline and CoT inference on all rows, in index order starting at question
-0. Training/test split labels are ignored. These runs record prompts and
+Run baseline and CoT inference on every row in the input file, in file order.
+Training/test split labels are ignored. These runs record prompts and
 responses only and do not calculate metrics. Use distinct run names so the
 results are saved separately. For Qwen3, add `--disable-thinking` to any
 command to disable thinking via its tokenizer chat template; thinking is
@@ -610,8 +612,6 @@ automatically dispatch model layers across the GPUs visible to the process:
 ```bash
 CUDA_VISIBLE_DEVICES=2,3 python run_hf_questions.py \
 	--input benchmarks/LEET_Arg_Questions_cleaned_and_rationale_by_statement_baseline.json \
-	--split data/split.json \
-	--all-data \
 	--prompt-type baseline \
 	--model Qwen/Qwen3-4B \
 	--multi-gpu \
