@@ -21,7 +21,7 @@ This report justifies the model set for a taxonomy of reasoning mistakes that op
 | 3   | Mistral-Small-24B-Instruct-2501         | Mistral AI               | 24B dense                        | Mid-size dense generalist, no reasoning mode | Open weights       | <https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501> |
 | 4   | SaulLM-54B-Instruct                     | Equall / CentraleSupélec | 54B nominal, Mixtral-derived MoE | Domain-adapted legal LLM                     | Open weights (MIT) | <https://huggingface.co/Equall/SaulLM-54B-Instruct>                |
 | 5   | DeepSeek-V4-Flash                       | DeepSeek                 | 284B MoE, 13B active             | Modern open-weight reasoner                  | Open weights (MIT) | <https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash>             |
-| 6   | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Anthropic                | Not disclosed                    | Closed frontier ceiling                      | Closed, API only   | <https://docs.claude.com>                                          |
+| 6   | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Anthropic                | Not disclosed                    | Closed frontier ceiling                      | Closed, API only   | <https://platform.claude.com/docs/en/models/sonnet-5-5/overview>    |
 
 ## 2. Hardware fit
 
@@ -110,10 +110,11 @@ LegalBench consists of multiple benchmarks, of which we use the legal reasoning 
 
 ### 4.6 Claude Sonnet 5.5 (Anthropic, closed)
 
-- **URL:** <https://docs.claude.com> (API documentation); model string `claude-sonnet-5-5`
+- **URL:** <https://platform.claude.com/docs/en/models/sonnet-5-5/overview>; API model string `claude-sonnet-5-5`
 - **Hardware:** none; API only.
 - **Benchmarks:** serves as the closed frontier ceiling, showing which errors are specific to open-weight models and which are shared by frontier models.
-- **Reproducibility:** pin and log the effort/reasoning setting (for example medium vs. high), temperature, `max_tokens`, and the date of each run, since API-served models can change.
+- **Inference implementation:** `fine_tuning/trinav/run_hf_questions.py`, `run_hf_mbe.py`, and `run_hf_legalbench.py` call the Anthropic Messages API when passed `--model claude-sonnet-5-5`. Authenticate with `ANTHROPIC_API_KEY`. Use `--effort` to set adaptive reasoning effort (`high` by default); the runners do not set temperature. The result prompt records the exact system/user API message content.
+- **Reproducibility:** `run_metadata.json` records effort, `max_tokens`, SDK version, temperature handling, and run date. Preserve it with the results because API-served models can change. `--max-tokens` limits total output, including thinking tokens.
 - **Limits:** no weights, no logits, and reasoning visibility depends on the API configuration. Check what trace information you can retrieve before planning annotation.
 - **Annotation caution:** if any LLM is used to assist error labeling, avoid using Sonnet 5.5 as the sole labeler of its own outputs (Panickssery et al., 2024).
 
@@ -141,7 +142,7 @@ LegalBench consists of multiple benchmarks, of which we use the legal reasoning 
 | SaulLM-54B-Instruct                   | `pci.4` (TP 2 or 4)            | bf16             | Flag LegalBench contamination; 2024 vintage                            |
 | DeepSeek-V4-Flash (non-think)         | `pci.4` (TP 4)                 | Released FP4/FP8 | Pin checkpoint (April release or 0731); verify vLLM support first      |
 | DeepSeek-V4-Flash (think-high)        | `pci.4` (TP 4)                 | Released FP4/FP8 | Large output budget; log truncations                                   |
-| Claude Sonnet 5.5                     | API                            | n/a              | Pin effort level, fixed temperature, logged settings                   |
+| Claude Sonnet 5.5                     | API                            | n/a              | Pin effort level and output cap; leave temperature unset                |
 | Optional: Mixtral-8x7B-Instruct       | `pci.4` or `pci.1` (quantized) | bf16 or 8-bit    | Control for SaulLM's base architecture; note any precision difference  |
 | Optional: DeepSeek-V4-Flash think-max | `pci.4` (TP 4)                 | Released FP4/FP8 | Only if budget allows; very long outputs                               |
 

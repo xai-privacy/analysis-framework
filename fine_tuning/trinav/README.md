@@ -105,11 +105,14 @@ LEET-Arg passes the `question` field, including retained answer choices for the
 eight documented exceptions. MBE passes the `question` field and all four
 answer options. LegalBench passes the policy or passage text and, for privacy
 entailment, its statement. Inference does not load gold answers for scoring.
-Each run saves the fully rendered chat-template input and raw decoded model
-response for each question to `results.json`, keyed by question ID with only
-`prompt` and `response` fields. It also writes one `<question-id>.md` file per
-question containing those same two values. The terminal shows only a concise
-progress line with the question number and ID, not the prompt or response.
+Each run saves the fully rendered prompt and raw model response for each
+question to `results.json`, keyed by question ID with only `prompt` and
+`response` fields. It also writes one `<question-id>.md` file per question
+containing those same two values. Hugging Face runs save the rendered
+chat-template input; Claude API runs save the exact system/user message payload
+as JSON and save effort, output-token limit, SDK version, and start time in
+`run_metadata.json`. The terminal shows only a concise progress line with the
+question number and ID, not the prompt or response.
 No answers are parsed or scored.
 The Markdown sections are `Exact prompt received by the model` and
 `Model response`. This applies to both baseline and CoT runs for LEET-Arg,
@@ -149,6 +152,77 @@ guard.
 Existing `results.json` files are not resumed; use a new `--run-name` or pass
 `--overwrite` to replace one. Do not use final-test outputs to choose training
 steps or adapters; use validation loss for those decisions.
+
+#### Claude Sonnet 5.5 API runs
+
+The three runners also support Anthropic's Messages API for
+`claude-sonnet-5-5`. This is API inference: it does not load model weights or
+use a GPU. The Anthropic SDK is included in `requirements-chameleon.txt`.
+If this is an existing VM, install the SDK in its active environment and copy
+`claude_api.py` with the updated runners:
+
+```bash
+python -m pip install "anthropic>=0.84,<1"
+```
+
+Set the key in the shell that will run the commands; this prompts without
+echoing the key or putting it in shell history:
+
+```bash
+read -s -p "Anthropic API key: " ANTHROPIC_API_KEY
+export ANTHROPIC_API_KEY
+printf '\n'
+```
+
+Run commands from `~/xai/trinav` (or this directory in a local checkout):
+
+```bash
+python run_hf_questions.py \
+	--input benchmarks/LEET_Arg_Questions_cleaned_and_rationale_by_statement_baseline.json \
+	--prompt-type baseline \
+	--model claude-sonnet-5-5 \
+	--effort high \
+	--max-tokens 8192 \
+	--run-name claude-sonnet-5-5-baseline \
+	--output-root testing/baseline/huggingface
+
+python run_hf_mbe.py \
+	--input benchmarks/MBE-exam-questions_distilled_dataset_cleaned_baseline.json \
+	--prompt-type baseline \
+	--model claude-sonnet-5-5 \
+	--effort high \
+	--max-tokens 8192 \
+	--run-name claude-sonnet-5-5-baseline \
+	--output-root testing/baseline/huggingface/mbe
+
+python run_hf_legalbench.py \
+	--task legal_reasoning_causality \
+	--prompt-type baseline \
+	--model claude-sonnet-5-5 \
+	--effort high \
+	--max-tokens 8192 \
+	--run-name claude-sonnet-5-5-baseline \
+	--output-root testing/baseline/huggingface/legalbench
+
+python run_hf_legalbench.py \
+	--task privacy_policy_entailment \
+	--prompt-type baseline \
+	--model claude-sonnet-5-5 \
+	--effort high \
+	--max-tokens 8192 \
+	--run-name claude-sonnet-5-5-baseline \
+	--output-root testing/baseline/huggingface/legalbench
+```
+
+For CoT, change `--prompt-type baseline` to `--prompt-type cot`, use a distinct
+`--run-name`, and write under `testing/cot/huggingface` (and its `mbe` or
+`legalbench` subdirectory as appropriate). `--effort` accepts `low`, `medium`,
+`high`, `xhigh`, or `max`; it defaults to `high`. The runners do not set a
+temperature. `--max-tokens` limits the full API output, including any thinking
+tokens, so increase it if responses are truncated. API runs require
+`ANTHROPIC_API_KEY` and do not support adapters, `--multi-gpu`, or
+`--disable-thinking`. They process every row in the input file just like
+base-model Hugging Face runs.
 
 ### 2. Fine-tuning
 
@@ -347,6 +421,7 @@ scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/prompt_selector.py \
 	fine_tuning/trinav/mbe-baseline-prompt.md \
 	fine_tuning/trinav/mbe-cot-prompt.md \
+	fine_tuning/trinav/claude_api.py \
 	fine_tuning/trinav/chameleon_utils.py \
 	fine_tuning/trinav/train_chameleon.py \
 	cc@129.114.108.191:~/xai/trinav/
@@ -484,6 +559,7 @@ either in the repository checkout or directly under `~/xai/trinav/` on the VM.
 ```bash
 scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/run_hf_legalbench.py \
+	fine_tuning/trinav/claude_api.py \
 	fine_tuning/trinav/prepare_legalbench_data.py \
 	fine_tuning/trinav/chameleon_utils.py \
 	fine_tuning/trinav/prompt_selector.py \

@@ -11,6 +11,13 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from .claude_api import (
+        CLAUDE_MODEL_ID,
+        call_claude,
+        create_anthropic_client,
+        is_claude_model,
+        save_run_metadata,
+    )
     from .chameleon_utils import (
         HERE,
         load_cuda_model,
@@ -20,6 +27,13 @@ try:
     )
     from .prompt_selector import resolve_prompt
 except ImportError:
+    from claude_api import (
+        CLAUDE_MODEL_ID,
+        call_claude,
+        create_anthropic_client,
+        is_claude_model,
+        save_run_metadata,
+    )
     from chameleon_utils import (
         HERE,
         load_cuda_model,
@@ -182,6 +196,11 @@ def main() -> int:
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     parser.add_argument("--run-name")
     parser.add_argument("--max-tokens", type=int, default=4096)
+    parser.add_argument(
+        "--effort",
+        choices=("low", "medium", "high", "xhigh", "max"),
+        help="Claude adaptive-thinking effort level (default: high)",
+    )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--format-hint", action="store_true")
     parser.add_argument(
@@ -208,6 +227,15 @@ def main() -> int:
         parser.error("--limit must be positive")
     if args.all_data and args.adapter_path:
         parser.error("--all-data is only for base-model baseline runs")
+    if is_claude_model(args.model) and args.model != CLAUDE_MODEL_ID:
+        parser.error(f"Claude API support is currently for {CLAUDE_MODEL_ID!r}")
+    use_claude = args.model == CLAUDE_MODEL_ID
+    if use_claude and (
+        args.adapter_path or args.multi_gpu or args.disable_thinking
+    ):
+        parser.error("Claude API runs do not support adapters, --multi-gpu, or --disable-thinking")
+    if args.effort and not use_claude:
+        parser.error("--effort is only available for Claude API runs")
     rows = load_input_rows(
         args.input,
         args.split if args.adapter_path else None,
@@ -232,15 +260,21 @@ def main() -> int:
     if results_path.exists() and not args.overwrite:
         raise SystemExit(f"{results_path} exists; choose another --run-name or pass --overwrite")
 
-    import torch
+    if use_claude:
+        client = create_anthropic_client()
+        effort = args.effort or "high"
+        save_run_metadata(output_dir, args.model, effort, args.max_tokens)
+        print(f"Claude model: {args.model}; effort: {effort}; max tokens: {args.max_tokens}")
+    else:
+        import torch
 
-    model, tokenizer, _ = load_cuda_model(
-        args.model, adapter_path, multi_gpu=args.multi_gpu
-    )
-    model.eval()
-    device = getattr(
-        model, "device", torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    )
+        model, tokenizer, _ = load_cuda_model(
+            args.model, adapter_path, multi_gpu=args.multi_gpu
+        )
+        model.eval()
+        device = getattr(
+            model, "device", torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        )
     records: dict[str, dict[str, str]] = {}
 
     for index, row in enumerate(rows, 1):
@@ -259,37 +293,42 @@ def main() -> int:
                 question = row["messages"][-1]["content"]
             system_prompt = prompt_text
         messages = build_messages(question, system_prompt, args.format_hint)
-        template_kwargs = (
-            {"enable_thinking": False} if args.disable_thinking else {}
-        )
-        rendered_prompt = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-            **template_kwargs,
-        )
-        inputs = tokenizer.apply_chat_template(
-            messages,
-            tokenize=True,
-            add_generation_prompt=True,
-            return_tensors="pt",
-            return_dict=True,
-            **template_kwargs,
-        )
-        inputs = {key: value.to(device) for key, value in inputs.items()}
-        prompt_length = inputs["input_ids"].shape[1]
-        with torch.inference_mode():
-            generated = model.generate(
-                **inputs,
-                max_new_tokens=args.max_tokens,
-                do_sample=False,
-                pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+        if use_claude:
+            rendered_prompt, response = call_claude(
+                client, args.model, messages, args.max_tokens, effort
             )
-        response = tokenizer.decode(
-            generated[0, prompt_length:],
-            skip_special_tokens=True,
-            clean_up_tokenization_spaces=False,
-        )
+        else:
+            template_kwargs = (
+                {"enable_thinking": False} if args.disable_thinking else {}
+            )
+            rendered_prompt = tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+                **template_kwargs,
+            )
+            inputs = tokenizer.apply_chat_template(
+                messages,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_tensors="pt",
+                return_dict=True,
+                **template_kwargs,
+            )
+            inputs = {key: value.to(device) for key, value in inputs.items()}
+            prompt_length = inputs["input_ids"].shape[1]
+            with torch.inference_mode():
+                generated = model.generate(
+                    **inputs,
+                    max_new_tokens=args.max_tokens,
+                    do_sample=False,
+                    pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+                )
+            response = tokenizer.decode(
+                generated[0, prompt_length:],
+                skip_special_tokens=True,
+                clean_up_tokenization_spaces=False,
+            )
         records[qid] = {"prompt": rendered_prompt, "response": response}
         save_results(results_path, records)
         write_question_markdown(output_dir, qid, rendered_prompt, response)

@@ -10,3 +10,4 @@ huggingface_hub>=0.34
 matplotlib>=3.8,<4
 protobuf>=7.36.1,<8
 sentencepiece>=0.2,<1
+anthropic>=0.84,<1
