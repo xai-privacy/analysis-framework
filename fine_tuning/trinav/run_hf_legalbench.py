@@ -83,7 +83,7 @@ def load_inputs(
         actual_fields = set(row)
         missing_fields = config["fields"] - actual_fields
         unexpected_fields = actual_fields - config["fields"] - {"original_split"}
-        if missing_fields or unexpected_fields:
+        if missing_fields or (not include_all and unexpected_fields):
             raise ValueError(
                 f"{qid}: baseline record has missing fields "
                 f"{sorted(missing_fields)} or unexpected fields "
@@ -99,7 +99,8 @@ def load_inputs(
     if not input_by_id:
         description = "LegalBench rows" if include_all else "official test rows"
         raise ValueError(f"No {description} found in {input_path}")
-    return sorted(input_by_id.values(), key=lambda row: row["index"])
+    rows = list(input_by_id.values())
+    return rows if include_all else sorted(rows, key=lambda row: row["index"])
 
 
 def build_system_prompt(

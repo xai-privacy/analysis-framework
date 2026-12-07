@@ -49,9 +49,7 @@ DEFAULT_SPLIT = HERE / "data" / "split.json"
 DEFAULT_OUTPUT_ROOT = REPO / "testing" / "baseline" / "huggingface"
 
 
-def load_questions(
-    path: Path, baseline_only: bool = False
-) -> list[dict[str, str]]:
+def load_questions(path: Path) -> list[dict[str, str]]:
     rows = read_json_or_jsonl(path)
     if not rows:
         raise ValueError(f"No questions found in {path}")
@@ -67,10 +65,6 @@ def load_questions(
             raise ValueError(f"Duplicate question id: {qid}")
         seen.add(qid)
 
-        if baseline_only and set(row) != {"id", "question"}:
-            raise ValueError(
-                f"{qid}: baseline record must contain only id and question"
-            )
         question = row.get("question")
         if not isinstance(question, str):
             original = row.get("original_question")
@@ -176,7 +170,7 @@ def main() -> int:
     parser.add_argument(
         "--all-data",
         action="store_true",
-        help="run a complete baseline JSON dataset; base model only",
+        help="legacy flag; base-model runs already process every input row",
     )
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
@@ -186,20 +180,12 @@ def main() -> int:
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if args.all_data and (args.adapter_path or args.test_ids):
-        parser.error("--all-data is only for full base-model baseline runs")
+        parser.error("--all-data cannot be combined with adapter or test-ID options")
+    if args.test_ids and not args.adapter_path:
+        parser.error("--test-ids is only for adapter runs")
 
-    questions = load_questions(args.input, baseline_only=args.all_data)
-    if args.all_data:
-        if args.input.suffix != ".json":
-            parser.error("--all-data requires a JSON baseline file")
-        with args.split.open("r", encoding="utf-8") as handle:
-            split = json.load(handle)
-        expected_count = split.get("source_count")
-        if expected_count is not None and len(questions) != expected_count:
-            raise ValueError(
-                f"--all-data expected {expected_count} questions, found {len(questions)}"
-            )
-    else:
+    questions = load_questions(args.input)
+    if args.adapter_path:
         if args.test_ids:
             requested_ids = load_test_ids(args.test_ids)
             questions_by_id = {row["id"]: row for row in questions}

@@ -44,17 +44,19 @@ def sanitize(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", value).strip("_.-") or "run"
 
 
-def load_test_data(
-    input_path: Path, split_path: Path, all_data: bool = False
+def load_input_rows(
+    input_path: Path,
+    split_path: Path | None = None,
+    require_test_split: bool = False,
 ) -> list[dict[str, Any]]:
     rows = read_json_or_jsonl(input_path)
     if not rows:
-        raise ValueError(f"No test examples found in {input_path}")
+        raise ValueError(f"No questions found in {input_path}")
 
     seen = set()
     for row in rows:
         if not isinstance(row, dict):
-            raise ValueError("Every MBE test record must be a JSON object")
+            raise ValueError("Every MBE input record must be a JSON object")
         qid = row.get("id")
         if not isinstance(qid, str) or not ID_PATTERN.fullmatch(qid):
             raise ValueError(f"Invalid or missing MBE question ID: {qid!r}")
@@ -62,12 +64,12 @@ def load_test_data(
             raise ValueError(f"Duplicate MBE question ID: {qid}")
         seen.add(qid)
 
-        if all_data:
+        if "question" in row:
             baseline_fields = {
                 "id", "question", "optionA", "optionB", "optionC", "optionD"
             }
             if (
-                set(row) != baseline_fields
+                not baseline_fields.issubset(row)
                 or not isinstance(row["question"], str)
                 or not row["question"].strip()
                 or any(
@@ -94,24 +96,13 @@ def load_test_data(
             ):
                 raise ValueError(f"{qid}: message content cannot be blank")
 
-    with split_path.open("r", encoding="utf-8") as handle:
-        split = json.load(handle)
-    if not isinstance(split, dict):
-        raise ValueError(f"Expected a JSON object in {split_path}")
-    if all_data:
-        expected_ids = (
-            set(map(str, split.get("train", [])))
-            | set(map(str, split.get("valid", [])))
-            | set(map(str, split.get("test", [])))
-        )
-        if not expected_ids or seen != expected_ids:
-            missing = sorted(expected_ids - seen)
-            unexpected = sorted(seen - expected_ids)
-            raise ValueError(
-                f"Full dataset input does not match {split_path}; "
-                f"missing IDs: {missing[:10]}, unexpected IDs: {unexpected[:10]}"
-            )
-    else:
+    if require_test_split:
+        if split_path is None:
+            raise ValueError("A split file is required for adapter test runs")
+        with split_path.open("r", encoding="utf-8") as handle:
+            split = json.load(handle)
+        if not isinstance(split, dict):
+            raise ValueError(f"Expected a JSON object in {split_path}")
         expected_test_ids = split.get("test")
         if not isinstance(expected_test_ids, list) or not expected_test_ids:
             raise ValueError(f"{split_path} has no test ID list")
@@ -206,7 +197,7 @@ def main() -> int:
     parser.add_argument(
         "--all-data",
         action="store_true",
-        help="run a complete baseline JSON dataset; base model only",
+        help="legacy flag; base-model runs already process every input row",
     )
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
@@ -217,7 +208,11 @@ def main() -> int:
         parser.error("--limit must be positive")
     if args.all_data and args.adapter_path:
         parser.error("--all-data is only for base-model baseline runs")
-    rows = load_test_data(args.input, args.split, all_data=args.all_data)
+    rows = load_input_rows(
+        args.input,
+        args.split if args.adapter_path else None,
+        require_test_split=bool(args.adapter_path),
+    )
     if args.limit is not None:
         rows = rows[:args.limit]
 
@@ -256,7 +251,7 @@ def main() -> int:
         if "{question}" in prompt_text:
             question = render_prompt(prompt_text, fields_from_test_row(row))
         else:
-            if args.all_data:
+            if "question" in row:
                 fields = fields_from_test_row(row)
                 options = "\n".join(fields[f"option{choice}"] for choice in CHOICES)
                 question = f"{fields['question']}\n\nChoices:\n{options}"
