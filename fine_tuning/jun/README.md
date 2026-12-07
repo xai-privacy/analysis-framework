@@ -1,3 +1,49 @@
+# Fine-tuning Qwen3-4B and Qwen3-8B with QLoRA
+
+QLoRA fine-tuning of Qwen3-4B and Qwen3-8B on all four benchmarks, run on the Chameleon P100 node (2 x P100, one model per GPU). The fine-tuned test answers are in `experimental_results/fine-tuning/<benchmark>/<model>/`, and the baselines are in `experimental_results/baseline/`.
+
+**Result:** fine-tuning on the explanations improved both LegalBench sets. It made LEET-Arg worse on both models, and 8B MBE worse with thinking off.
+
+## Setup
+
+- **Data:** the train/validation/test splits from Sebastian. LegalBench training uses his `*_cleaned_baseline_with_explanations.json` files. Training examples: causality 29, privacy 54, LEET-Arg 47, MBE 220.
+- **Training:** QLoRA with r=8 and alpha 20, learning rate 1e-4 (constant), batch size 1, 3 epochs. Validation runs after every epoch, and the checkpoint with the lowest validation loss is kept. The loss covers only the assistant turn.
+- **Testing:** each model is tested on the test split with thinking on and with thinking off.
+- **Memory:** peak GPU memory for 8B was 16,231 MiB on GPU 0 and 12,589 MiB on GPU 1. No run ran out of memory.
+
+## Scoring
+
+- Take the text after `</think>`. A thinking-on answer with no `</think>` was cut off, and it counts as wrong.
+- Take the last “Final Answer Option(s):” line.
+- LEET-Arg options are sorted before comparing. For MBE, only the first letter counts.
+- Answers that can’t be parsed count as wrong.
+
+## Results
+
+Test split, thinking on / off:
+
+| Benchmark | 8B fine-tuned | 8B baseline | 4B fine-tuned | 4B baseline |
+|---|---|---|---|---|
+| Causality (18) | 17 / 17 | 17 / 16 | 18 / 18 | 16 / 16 |
+| Privacy (32) | 31 / 30 | 25 / 24 | 29 / 29 | 26 / 23 |
+| LEET-Arg (28) | 3 / 3 | 10 / 7 | 6 / 5 | 8 / 6 |
+| MBE (133) | 60 / 58 | 61 / 70 | 69 / 63 | 38 / 47 |
+
+Cut-off answers in the thinking-on baselines: 8B LEET-Arg 8, 8B MBE 21, 4B causality 1, 4B LEET-Arg 12, 4B MBE 54.
+
+Validation loss was lowest after epoch 1 on LEET-Arg and MBE, and after epoch 2 on both LegalBench sets, for both models. For 8B, LEET-Arg went 1.068, 1.071, 1.186 over the three epochs, and MBE went 0.732, 0.754, 0.852.
+
+**What the results show:**
+
+- **LegalBench improved on both models.** 8B privacy went from 25 / 24 to 31 / 30.
+- **LEET-Arg got worse on both models**, also when comparing thinking off with thinking off. With thinking off, fine-tuned 8B answers “(a), (b), (c)” for 15 of 28 questions. That is the gold answer for only 4 of the 28.
+- **MBE got worse on 8B with thinking off and better on 4B.** 8B dropped from 70 to 58 with thinking off and stayed about the same with thinking on (61 to 60). The 4B baseline is low partly because 54 of its 133 thinking-on answers were cut off.
+- **More epochs would not help.** On LEET-Arg and MBE the best validation loss was after epoch 1, and that is the checkpoint tested. The small training sets are the more likely cause.
+- **The think block is empty in every fine-tuned answer.** The training prompt was built with `add_generation_prompt=True`, so the empty think block that the Qwen3 chat template adds is part of the training target. The model learns to close it right away. The explanation still comes after it, in the answer.
+
+## Limitations
+
+- **The test sets are small** (18 and 28 questions for causality and LEET-Arg). A difference of one or two questions is noise.
 # Fine-tuning Llama 3.2 3B Instruct with expert rationales
 
 First fine-tuning round for [issue #13](https://github.com/xai-privacy/analysis-framework/issues/13). The model is trained to give a CORRECT/INCORRECT verdict for each statement, with the expert rationale from the benchmark as its reasoning. The setup follows the [fine-tuning README](../README.md).
