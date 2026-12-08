@@ -1,0 +1,9 @@
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 8192,
+  "temperature": "omitted; API default",
+  "anthropic_sdk_version": "0.125.0",
+  "started_at": "2026-12-07T21:23:59.687845+00:00"
+}
