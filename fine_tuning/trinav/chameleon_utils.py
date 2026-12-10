@@ -7,6 +7,15 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SAUL_MODEL_ID = "Equall/SaulLM-54B-Instruct"
+SAUL_CHAT_TEMPLATE = (
+    "{%- if messages[0]['role'] == 'system' -%}"
+    "{{ bos_token }}[INST] {{ messages[0]['content'] }}\n\n"
+    "{{ messages[1]['content'] }} [/INST]"
+    "{%- else -%}"
+    "{{ bos_token }}[INST] {{ messages[0]['content'] }} [/INST]"
+    "{%- endif -%}"
+)
 
 
 def find_repo_root(start: Path = HERE) -> Path:
@@ -179,12 +188,17 @@ def load_cuda_model(
         )
 
     tokenizer = AutoTokenizer.from_pretrained(model_id, use_fast=True)
+    is_saul_model = SAUL_MODEL_ID.lower() in model_id.lower()
+    if is_saul_model and not tokenizer.chat_template:
+        tokenizer.chat_template = SAUL_CHAT_TEMPLATE
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right"
 
     compute_dtype = (
-        torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        torch.float16
+        if is_saul_model or not torch.cuda.is_bf16_supported()
+        else torch.bfloat16
     )
     quantization = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -200,6 +214,11 @@ def load_cuda_model(
         device_map=device_map,
         low_cpu_mem_usage=True,
     )
+    model.config.use_cache = True
+    if multi_gpu and is_saul_model:
+        device_map = getattr(model, "hf_device_map", None)
+        if device_map is not None:
+            print(f"Model device map: {device_map}", flush=True)
 
     if adapter_path:
         from peft import PeftModel

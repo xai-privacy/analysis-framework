@@ -51,14 +51,14 @@ From `analysis-framework/fine_tuning/chameleon` on your local machine, upload
 the Trinav folder. Replace the key and IP with your own:
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.108.191 'mkdir -p ~/xai'
-scp -i fine_tuning/karimm_lease1.pem -r fine_tuning/trinav/ cc@129.114.108.191:~/xai/
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195 'mkdir -p ~/xai'
+scp -i fine_tuning/karimm_lease1.pem -r fine_tuning/trinav/ cc@129.114.109.195:~/xai/
 ```
 
 Log in, create the environment, and install the pinned dependencies:
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.108.191
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195
 cd ~/xai/trinav
 nvidia-smi
 python3 -m venv --system-site-packages .venv
@@ -83,7 +83,7 @@ adapter test also needs its final-test ID list. From the repository root on
 your local machine, copy them once (skip this if the files are already on the VM):
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.108.191 \
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195 \
 	'mkdir -p ~/xai/trinav/benchmarks'
 scp -i fine_tuning/karimm_lease1.pem \
 	benchmarks/LEET_Arg_Questions_cleaned_and_rationale_by_statement.json \
@@ -94,7 +94,7 @@ scp -i fine_tuning/karimm_lease1.pem \
 	benchmarks/LegalBench_legal_reasoning_causality_cleaned_baseline.json \
 	benchmarks/LegalBench_privacy_policy_entailment_cleaned.json \
 	benchmarks/LegalBench_privacy_policy_entailment_cleaned_baseline.json \
-	cc@129.114.108.191:~/xai/trinav/benchmarks/
+	cc@129.114.109.195:~/xai/trinav/benchmarks/
 ```
 
 ### 1. Baseline and CoT testing
@@ -412,10 +412,10 @@ copy the MBE data, evaluator, shared trainer files, and source benchmark to the
 VM. Replace the key and IP with your own (SKIP IF DONE DURING SETUP):
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.108.191 \
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195 \
 	'mkdir -p ~/xai/trinav/benchmarks'
 scp -i fine_tuning/karimm_lease1.pem -r fine_tuning/trinav/mbe \
-	cc@129.114.108.191:~/xai/trinav/
+	cc@129.114.109.195:~/xai/trinav/
 scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/run_hf_mbe.py \
 	fine_tuning/trinav/prompt_selector.py \
@@ -424,17 +424,17 @@ scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/claude_api.py \
 	fine_tuning/trinav/chameleon_utils.py \
 	fine_tuning/trinav/train_chameleon.py \
-	cc@129.114.108.191:~/xai/trinav/
+	cc@129.114.109.195:~/xai/trinav/
 scp -i fine_tuning/karimm_lease1.pem \
 	benchmarks/MBE-exam-questions_distilled_dataset_cleaned.json \
 	benchmarks/MBE-exam-questions_distilled_dataset_cleaned_baseline.json \
-	cc@129.114.108.191:~/xai/trinav/benchmarks/
+	cc@129.114.109.195:~/xai/trinav/benchmarks/
 ```
 
 Log in to the VM, activate the environment, and prepare the split:
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.108.191
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195
 cd ~/xai/trinav
 source .venv/bin/activate
 python mbe/prepare_mbe_data.py \
@@ -567,7 +567,7 @@ scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/legalbench-causality-cot-prompt.md \
 	fine_tuning/trinav/legalbench-privacy-baseline-prompt.md \
 	fine_tuning/trinav/legalbench-privacy-cot-prompt.md \
-	cc@129.114.108.191:~/xai/trinav/
+	cc@129.114.109.195:~/xai/trinav/
 ```
 
 Run baseline and CoT inference on every row in the input file, in file order.
@@ -706,6 +706,24 @@ The model still needs enough combined memory for its weights, activations, and
 generation cache; sharding does not guarantee that every out-of-memory
 condition can be avoided. This option applies to inference only, not
 fine-tuning.
+
+For SaulLM-54B on Tesla P100, the loader explicitly uses NF4 4-bit weights
+with float16 compute (P100 does not support native bfloat16). It enables the
+generation KV cache and prints `model.hf_device_map` after a successful
+multi-GPU load so you can confirm placement. Set `CUDA_VISIBLE_DEVICES` to the
+physical GPUs you intend to use; for example, `CUDA_VISIBLE_DEVICES=0,1,3`
+exposes those three GPUs as process-local devices 0, 1, and 2.
+SaulLM's tokenizer does not provide a chat template, so the shared loader
+supplies its Mistral-style single-turn `[INST] ... [/INST]` format when none is
+present. Copy the updated `chameleon_utils.py` to the VM before running SaulLM.
+
+Multi-GPU `device_map="auto"` is primarily a way to fit a large model, not a
+promise of faster generation. Transformers dispatches successive layers to
+their assigned GPUs; autoregressive token generation still proceeds
+sequentially and incurs cross-device transfers. It is normal for utilization
+to be uneven in a snapshot, and throughput may be limited by the slowest P100
+or the most heavily loaded shard. Reduce `--max-tokens` for shorter outputs;
+that can reduce CoT runtime, but changes the output budget.
 
 To run independent jobs in parallel instead, assign each process a separate
 GPU with `CUDA_VISIBLE_DEVICES` and omit `--multi-gpu`, avoiding contention:
