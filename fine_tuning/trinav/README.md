@@ -702,6 +702,11 @@ makes physical GPUs 2 and 3 visible to the process as devices 0 and 1.
 Without `CUDA_VISIBLE_DEVICES`, all GPUs available to the process may be used.
 When updating a VM, copy `chameleon_utils.py` along with the runners; it defines
 the shared loader that accepts `multi_gpu`.
+For `--multi-gpu`, the loader limits automatic model placement to 95% of each
+visible GPU's reported VRAM. On an 80-GiB GPU this is about 76 GiB, leaving
+headroom for runtime allocations. This is a placement budget for loading the
+model, not a hard cap on all CUDA allocations; activations and the generation
+cache can still cause out-of-memory errors.
 The model still needs enough combined memory for its weights, activations, and
 generation cache; sharding does not guarantee that every out-of-memory
 condition can be avoided. This option applies to inference only, not

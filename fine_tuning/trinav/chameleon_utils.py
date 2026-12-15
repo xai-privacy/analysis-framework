@@ -207,12 +207,21 @@ def load_cuda_model(
         bnb_4bit_compute_dtype=compute_dtype,
     )
     device_map = "auto" if multi_gpu else {"": torch.cuda.current_device()}
+    load_kwargs = {}
+    if multi_gpu:
+        load_kwargs["max_memory"] = {
+            gpu_index: int(
+                torch.cuda.get_device_properties(gpu_index).total_memory * 0.95
+            )
+            for gpu_index in range(torch.cuda.device_count())
+        }
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         quantization_config=quantization,
         torch_dtype=compute_dtype,
         device_map=device_map,
         low_cpu_mem_usage=True,
+        **load_kwargs,
     )
     model.config.use_cache = True
     if multi_gpu and is_saul_model:
