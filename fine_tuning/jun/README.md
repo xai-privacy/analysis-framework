@@ -1,3 +1,50 @@
+# Fine-tuning Mistral-Small-24B and SaulLM-54B with QLoRA
+
+QLoRA fine-tuning of Mistral-Small-24B-Instruct-2501 and SaulLM-54B-Instruct on all four benchmarks, run on the Chameleon NVLink node (4 x P100). The fine-tuned test answers are in `experimental_results/fine-tuning/<benchmark>/<model>/`, and the baselines are in `experimental_results/baseline/`.
+
+**Result:** fine-tuning changed little. Mistral improved on privacy and got worse on the other three. Saul improved slightly on LEET-Arg and MBE, stayed the same on causality, and dropped by one question on privacy.
+
+## Setup
+
+- **Data, training and testing:** the same as for Qwen3 below (same splits, QLoRA with r=8 and alpha 20, learning rate 1e-4 (constant), batch size 1, 3 epochs, seed 42, lowest validation loss kept, loss only on the assistant turn, greedy decoding). Neither model has a thinking mode, so there is one result file per benchmark.
+- **LoRA layers:** Mistral trains the attention and MLP projections, the same as Qwen3. Saul trains only the attention projections (`q_proj`, `k_proj`, `v_proj`, `o_proj`), because its MLP is a mixture of experts with differently named layers that the shared target finder does not pick up.
+- **GPUs:** Mistral used two GPUs per run, with two runs in parallel. Saul used all four GPUs. Saul ran on `transformers` 4.57.6, because version 5 does not quantize its expert layers to 4-bit. Mistral ran on 5.27.0.
+- **Memory:** peak GPU memory was 16,033 MiB for Mistral (GPU 1) and 10,435 MiB for Saul (GPU 3). No run ran out of memory.
+- **Training time, summed over the four runs:** 7.4 hours for Mistral and 3.0 hours for Saul.
+
+## Scoring
+
+The same as for Qwen3 below. `score_results.py` applies the rules:
+
+```bash
+python3 fine_tuning/jun/score_results.py mistral-small-24b-instruct-2501 saullm-54b-instruct
+```
+
+## Results
+
+| Benchmark | Mistral fine-tuned | Mistral baseline | Saul fine-tuned | Saul baseline |
+|---|---|---|---|---|
+| Causality (18) | 15 | 18 | 17 | 17 |
+| Privacy (32) | 31 | 26 | 29 | 30 |
+| LEET-Arg (28) | 8 | 10 | 6 | 4 |
+| MBE (133) | 70 | 74 | 66 | 63 |
+
+Unparsed answers: Saul baseline LEET-Arg 4, MBE 3. None in the other columns.
+
+Validation loss was lowest after epoch 1 on all four Mistral runs. For Saul it was lowest after epoch 1 on LEET-Arg and after epoch 2 on the other three.
+
+**What the results show:**
+
+- **Fine-tuning fixed Saul’s answer format.** The Saul baseline often ends with “Final Answer:” instead of “Final Answer Option”. Fine-tuned Saul used the requested line in all 211 answers. One of them (LEET-Arg 2023_02) says “None”, which isn’t one of the choices, so it counts as wrong.
+- **Mistral got worse on causality.** It answered No on 19, 24 and 32, where the gold answer is Yes.
+- **LEET-Arg stays low for both models**, at 4 to 10 of 28.
+
+## Limitations
+
+- **The test sets are small** (18 and 28 questions for causality and LEET-Arg). A difference of one or two questions is noise.
+- **The checkpoint is picked by validation loss, not accuracy.**
+- **Saul’s adapters cover fewer layers than Mistral’s and Qwen3’s**, so the fine-tuning conditions aren’t fully the same across models.
+
 # Fine-tuning Qwen3-4B and Qwen3-8B with QLoRA
 
 QLoRA fine-tuning of Qwen3-4B and Qwen3-8B on all four benchmarks, run on the Chameleon P100 node (2 x P100, one model per GPU). The fine-tuned test answers are in `experimental_results/fine-tuning/<benchmark>/<model>/`, and the baselines are in `experimental_results/baseline/`.
@@ -14,9 +61,10 @@ QLoRA fine-tuning of Qwen3-4B and Qwen3-8B on all four benchmarks, run on the Ch
 ## Scoring
 
 - Take the text after `</think>`. A thinking-on answer with no `</think>` was cut off, and it counts as wrong.
-- Take the last “Final Answer Option(s):” line.
+- Take the last line that contains “Final Answer Option(s):” or “Final Answer:”. If the answer is on the next line, use that line. Markdown bold and angle brackets around the answer (“<B>”) are ignored.
 - LEET-Arg options are sorted before comparing. For MBE, only the first letter counts.
 - Answers that can’t be parsed count as wrong.
+- `score_results.py` applies these rules: `python3 fine_tuning/jun/score_results.py qwen3-8b qwen3-4b`. Gold labels for LegalBench come from Sebastian’s `*_cleaned_baseline_with_explanations.json` files.
 
 ## Results
 
@@ -26,8 +74,8 @@ Test split, thinking on / off:
 |---|---|---|---|---|
 | Causality (18) | 17 / 17 | 17 / 16 | 18 / 18 | 16 / 16 |
 | Privacy (32) | 31 / 30 | 25 / 24 | 29 / 29 | 26 / 23 |
-| LEET-Arg (28) | 3 / 3 | 10 / 7 | 6 / 5 | 8 / 6 |
-| MBE (133) | 60 / 58 | 61 / 70 | 69 / 63 | 38 / 47 |
+| LEET-Arg (28) | 3 / 3 | 10 / 7 | 6 / 5 | 8 / 8 |
+| MBE (133) | 60 / 58 | 61 / 71 | 69 / 63 | 38 / 63 |
 
 Cut-off answers in the thinking-on baselines: 8B LEET-Arg 8, 8B MBE 21, 4B causality 1, 4B LEET-Arg 12, 4B MBE 54.
 
@@ -37,7 +85,7 @@ Validation loss was lowest after epoch 1 on LEET-Arg and MBE, and after epoch 2 
 
 - **LegalBench improved on both models.** 8B privacy went from 25 / 24 to 31 / 30.
 - **LEET-Arg got worse on both models**, also when comparing thinking off with thinking off. With thinking off, fine-tuned 8B answers “(a), (b), (c)” for 15 of 28 questions. That is the gold answer for only 4 of the 28.
-- **MBE got worse on 8B with thinking off and better on 4B.** 8B dropped from 70 to 58 with thinking off and stayed about the same with thinking on (61 to 60). The 4B baseline is low partly because 54 of its 133 thinking-on answers were cut off.
+- **MBE got worse on 8B with thinking off, and better on 4B only with thinking on.** 8B dropped from 71 to 58 with thinking off and stayed about the same with thinking on (61 to 60). 4B improved with thinking on (38 to 69) and stayed the same with thinking off (63 to 63). The 4B thinking-on baseline is low partly because 54 of its 133 answers were cut off.
 - **More epochs would not help.** On LEET-Arg and MBE the best validation loss was after epoch 1, and that is the checkpoint tested. The small training sets are the more likely cause.
 - **The think block is empty in every fine-tuned answer.** The training prompt was built with `add_generation_prompt=True`, so the empty think block that the Qwen3 chat template adds is part of the training target. The model learns to close it right away. The explanation still comes after it, in the answer.
 

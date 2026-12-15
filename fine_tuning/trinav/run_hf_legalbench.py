@@ -318,6 +318,7 @@ def main() -> int:
                     **inputs,
                     max_new_tokens=args.max_tokens,
                     do_sample=False,
+                    use_cache=True,
                     pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
                 )
             response = tokenizer.decode(
