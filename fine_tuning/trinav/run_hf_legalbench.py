@@ -21,6 +21,7 @@ try:
     from .chameleon_utils import (
         REPO,
         load_cuda_model,
+        prepare_chat_inputs,
         render_prompt,
         write_question_markdown,
     )
@@ -36,6 +37,7 @@ except ImportError:
     from chameleon_utils import (
         REPO,
         load_cuda_model,
+        prepare_chat_inputs,
         render_prompt,
         write_question_markdown,
     )
@@ -294,24 +296,13 @@ def main() -> int:
                 client, args.model, messages, args.max_tokens, effort
             )
         else:
-            template_kwargs = (
-                {"enable_thinking": False} if args.disable_thinking else {}
-            )
-            rendered_prompt = tokenizer.apply_chat_template(
+            rendered_prompt, inputs = prepare_chat_inputs(
+                tokenizer,
                 messages,
-                tokenize=False,
-                add_generation_prompt=True,
-                **template_kwargs,
+                args.model,
+                device,
+                disable_thinking=args.disable_thinking,
             )
-            inputs = tokenizer.apply_chat_template(
-                messages,
-                tokenize=True,
-                add_generation_prompt=True,
-                return_tensors="pt",
-                return_dict=True,
-                **template_kwargs,
-            )
-            inputs = {key: value.to(device) for key, value in inputs.items()}
             prompt_length = inputs["input_ids"].shape[1]
             with torch.inference_mode():
                 generated = model.generate(

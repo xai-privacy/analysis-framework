@@ -61,6 +61,50 @@ def render_prompt(template: str, values: dict[str, str]) -> str:
     return rendered
 
 
+def prepare_chat_inputs(
+    tokenizer,
+    messages: list[dict[str, str]],
+    model_id: str,
+    device,
+    *,
+    disable_thinking: bool = False,
+):
+    if "deepseek-v4" in model_id.lower():
+        parts = ["<｜begin▁of▁sentence｜>"]
+        for message in messages:
+            if message["role"] == "system":
+                parts.append(message["content"])
+            elif message["role"] == "user":
+                parts.extend(("<｜User｜>", message["content"]))
+            else:
+                raise ValueError(
+                    f"Unsupported DeepSeek-V4 message role: {message['role']}"
+                )
+        parts.append("<｜Assistant｜>")
+        parts.append("</think>" if disable_thinking else "<think>")
+        rendered_prompt = "".join(parts)
+        inputs = tokenizer(rendered_prompt, return_tensors="pt")
+    else:
+        template_kwargs = {"enable_thinking": False} if disable_thinking else {}
+        rendered_prompt = tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            **template_kwargs,
+        )
+        inputs = tokenizer.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+            return_dict=True,
+            **template_kwargs,
+        )
+    return rendered_prompt, {
+        key: value.to(device) for key, value in inputs.items()
+    }
+
+
 def write_question_markdown(
     output_dir: Path, question_id: str, prompt: str, response: str
 ) -> None:
@@ -172,7 +216,12 @@ def load_cuda_model(
     multi_gpu: bool = False,
 ):
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    from transformers import (
+        AutoConfig,
+        AutoModelForCausalLM,
+        AutoTokenizer,
+        BitsAndBytesConfig,
+    )
 
     if model_id == "mlx-community/Llama-3.2-3B-Instruct-4bit":
         raise ValueError(
@@ -188,6 +237,7 @@ def load_cuda_model(
         )
 
     tokenizer = AutoTokenizer.from_pretrained(model_id, use_fast=True)
+    model_config = AutoConfig.from_pretrained(model_id)
     is_saul_model = SAUL_MODEL_ID.lower() in model_id.lower()
     if is_saul_model and not tokenizer.chat_template:
         tokenizer.chat_template = SAUL_CHAT_TEMPLATE
@@ -200,14 +250,15 @@ def load_cuda_model(
         if is_saul_model or not torch.cuda.is_bf16_supported()
         else torch.bfloat16
     )
-    quantization = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=compute_dtype,
-    )
     device_map = "auto" if multi_gpu else {"": torch.cuda.current_device()}
-    load_kwargs = {}
+    load_kwargs = {"config": model_config}
+    if getattr(model_config, "quantization_config", None) is None:
+        load_kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=compute_dtype,
+        )
     if multi_gpu:
         load_kwargs["max_memory"] = {
             gpu_index: int(
@@ -217,7 +268,6 @@ def load_cuda_model(
         }
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
-        quantization_config=quantization,
         torch_dtype=compute_dtype,
         device_map=device_map,
         low_cpu_mem_usage=True,
@@ -245,6 +295,7 @@ __all__ = [
     "get_lora_target_modules",
     "find_repo_root",
     "load_cuda_model",
+    "prepare_chat_inputs",
     "read_json_or_jsonl",
     "read_jsonl",
     "render_prompt",
