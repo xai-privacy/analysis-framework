@@ -1,0 +1,32 @@
+# Question Evidence_033
+
+## Exact prompt received by the model
+
+```text
+<｜begin▁of▁sentence｜><｜User｜>You are a legal reasoning assistant evaluating a Multistate Bar Examination multiple-choice question. Analyze the question, provide an explanation, and determine the single best answer option.
+
+Question:
+A plaintiff sued for injuries she sustained in a fall in a hotel hallway connecting the lobby of the hotel with a restaurant located in the hotel building. The hallway floor was covered with vinyl tile. The defendants were the owner of the hotel building and the lessee of the restaurant. The evidence showed that the hallway floor had been waxed approximately an hour before the plaintiff slipped on it, and although the wax had dried, there appeared to be excessive dried wax caked on several of the tiles. The hotel owner's defense was that the hallway was a part of the premises leased to the lessee of the restaurant over which he retained no control. The lessee denied negligence and alleged contributory negligence. The lessee offered to prove, through the restaurant manager, that in the week immediately preceding the plaintiff's fall, at least 1,000 people had used the hallway in going to and from the restaurant, and the manager had neither seen anyone fall nor received reports that anyone had fallen. The trial judge should rule this evidence
+
+Options:
+A. admissible, because it tends to prove that the plaintiff did not use the care exercised by reasonably prudent people.
+B. admissible, because it tends to prove that the lessee was generally careful in maintaining the floor.
+C. inadmissible, because the manager's testimony is self-serving.
+D. inadmissible, because it does not bear on the issue of the lessee's exercise of due care on this specific occasion.
+
+Provide your explanation and end with:
+Final Answer Option: <A, B, C, D>
+<｜Assistant｜><think>
+```
+
+## Model response
+
+```text
+We are given a legal reasoning question. The scenario: plaintiff slipped in a hotel hallway connecting lobby and restaurant. Defendants: hotel owner and restaurant lessee. Evidence: hallway floor waxed an hour before, excessive dried wax caked on tiles. Hotel owner claims hallway is part of premises leased to lessee, so no control. Lessee denies negligence and alleges contributory negligence. Lessee offers to prove through restaurant manager that in week before fall, at least 1,000 people used hallway, and manager saw no one fall nor received reports of falls. Question: trial judge should rule this evidence? Options: A, B, C, D.
+
+We need to analyze admissibility. The evidence is about absence of prior accidents. Generally, evidence of absence of prior similar accidents may be admissible to show lack of dangerous condition or that the defendant exercised reasonable care, but it is often subject to limitations. It must be relevant and not unduly prejudicial. Here, the lessee wants to show that many people used the hallway without incident, implying that the floor was not dangerous. However, the specific issue is whether the lessee was negligent in maintaining the floor on the day of the accident, particularly regarding the waxing. The evidence of no prior falls in the preceding week might be relevant to show that the floor was generally safe, but it does not directly address the condition after waxing. The waxing occurred an hour before the fall, so prior week's conditions may be different. Also, the evidence is offered to prove that the lessee was generally careful, but that might be a character inference. Option B says "admissible, because it tends to prove that the lessee was generally careful in maintaining the floor." That is a character evidence issue. Generally, evidence of a person's character or trait is not admissible to prove that on a particular occasion the person acted in accordance with that character (FRE 404). However, there are exceptions, but here it's about negligence. Option A says it tends to prove plaintiff did not use care of reasonably prudent people (contributory negligence). That seems unlikely because absence of prior falls doesn't directly show plaintiff's behavior. Option C says inadmissible because self-serving. That is not a proper objection; all evidence is self-serving in a sense. Option D says inadmissible because it does not bear on the issue of the lessee's exercise of due care on this specific occasion. That seems plausible: the evidence of no prior falls in the week before might not be sufficiently probative of the condition after waxing. The condition changed. Also, the fact that many people used it without falling does not necessarily mean the floor was safe; it could be that they were careful. But more importantly, the evidence is about a different time period. The specific occasion is after waxing. So the evidence may be irrelevant or too remote. In many jurisdictions, evidence of absence of prior accidents is admissible if the conditions are substantially similar. Here, the condition changed because of waxing. So it might be inadmissible. Also, the lessee is trying to prove due care by showing no prior incidents, but that is essentially a character inference. The best answer is likely D. Let's check typical MBE approach. In torts, evidence of absence of prior accidents is generally admissible to show lack of dangerous condition, but only if the circumstances are substantially similar. Here, the waxing changed the condition, so not substantially similar. Also, the evidence is about a week prior, not after waxing. So it does not bear on the specific occasion. Option D states that. Option B is incorrect because it's character evidence. Option A is incorrect because it's about plaintiff's conduct, not relevant. Option C is not a valid reason. So answer D.
+
+Thus, final answer: D.</think>The evidence offered by the lessee—that no one fell in the hallway during the week before the plaintiff's fall—is not sufficiently probative of the condition of the floor at the time of the accident. The hallway had been waxed just an hour before the plaintiff slipped, creating a potentially different condition. Without a showing of substantially similar circumstances, the absence of prior accidents does not bear on whether the lessee exercised due care on this specific occasion. Additionally, the evidence is not admissible to prove the lessee's general carefulness, as that would be improper character evidence. Therefore, the trial judge should rule the evidence inadmissible.
+
+Final Answer Option: D
+```

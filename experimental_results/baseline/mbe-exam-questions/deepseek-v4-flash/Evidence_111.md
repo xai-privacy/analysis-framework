@@ -1,0 +1,42 @@
+# Question Evidence_111
+
+## Exact prompt received by the model
+
+```text
+<｜begin▁of▁sentence｜><｜User｜>You are a legal reasoning assistant evaluating a Multistate Bar Examination multiple-choice question. Analyze the question, provide an explanation, and determine the single best answer option.
+
+Question:
+Roberta Monk, a famous author, had a life insurance policy with an insurance company. Her son was the beneficiary. The author disappeared from her residence in the city of Metropolis two years ago and has not been seen since. On the day that Roberta disappeared, Sky Airlines Flight 22 left Metropolis for Rio de Janeiro and vanished; the plane's passenger list included a Roberta Rector. The son is now suing the insurance company for the proceeds of his mother's policy. At trial, the son offers to testify that his mother told him that she planned to write her next novel under the pen name of Roberta Rector. The son's testimony is
+
+Options:
+A. admissible as circumstantial evidence that Roberta Monk was on the plane.
+B. admissible as a party admission, because Roberta Monk and her son are in privity with each other.
+C. inadmissible, because Roberta Monk has not been missing more than seven years.
+D. inadmissible, because it is hearsay not within any exception.
+
+Provide your explanation and end with:
+Final Answer Option: <A, B, C, D>
+<｜Assistant｜><think>
+```
+
+## Model response
+
+```text
+We are given a multiple-choice question about evidence, specifically hearsay and circumstantial evidence. The facts: Roberta Monk, a famous author, disappeared two years ago. She had a life insurance policy with her son as beneficiary. On the day she disappeared, Sky Airlines Flight 22 vanished, and its passenger list included a Roberta Rector. The son sues the insurance company for proceeds. At trial, the son offers to testify that his mother told him she planned to write her next novel under the pen name Roberta Rector. The question: is this testimony admissible? Options: A. admissible as circumstantial evidence that Roberta Monk was on the plane. B. admissible as a party admission, because Roberta Monk and her son are in privity. C. inadmissible, because Roberta Monk has not been missing more than seven years. D. inadmissible, because it is hearsay not within any exception.
+
+We need to analyze under the Federal Rules of Evidence (since MBE uses FRE). The son's testimony is about a statement made by his mother (the insured) to him. That statement is hearsay if offered to prove the truth of the matter asserted: that she planned to write under that pen name. But the son is offering it to prove that she was on the plane? Actually, the statement is that she planned to write under the pen name Roberta Rector. That is relevant to show that she might have used that name on the passenger list. So the statement is being offered to prove that she was the person on the plane (i.e., that Roberta Monk and Roberta Rector are the same person). The truth of the statement (that she planned to use that pen name) is what makes it more likely that she used it. So it is hearsay if offered for that purpose. However, there might be a hearsay exception. Option A says it is admissible as circumstantial evidence. That might refer to the fact that it is not hearsay because it is not offered for the truth? But "circumstantial evidence" often means that the statement itself is a fact that shows something, like state of mind. Actually, a statement of intent is often admissible under the state of mind exception (FRE 803(3)) to show then-existing state of mind, but here the statement is about a future plan. The state of mind exception covers statements of then-existing mental state, including intent. So "I plan to write under the pen name Roberta Rector" is a statement of intent. Under FRE 803(3), such a statement is admissible to prove the declarant's intent, and from that intent, one may infer that she acted in accordance with that intent. That is a classic use: a statement of intent is admissible to prove subsequent conduct. So it could be admissible under the hearsay exception for then-existing state of mind. Option A says "admissible as circumstantial evidence that Roberta Monk was on the plane." That is essentially the inference: she intended to use that pen name, so she likely did. So A might be correct if it is not hearsay or falls within an exception. But is it "circumstantial evidence"? That term is not a hearsay exception; it's a description. The question is whether it is hearsay and if an exception applies.
+
+Option B says admissible as a party admission because Roberta Monk and her son are in privity. Party admission under FRE 801(d)(2) requires the statement to be made by a party opponent. Here, the party is the insurance company, not Roberta. The son is the plaintiff, and his mother is not a party. So it's not a party admission. Also, privity is not a basis for party admission; admissions are by the party or by someone authorized, etc. So B is likely wrong.
+
+Option C says inadmissible because Roberta Monk has not been missing more than seven years. That seems to refer to a presumption of death after seven years. But the issue here is admissibility of evidence, not a presumption. The son is trying to prove she died in the plane crash. The fact that she has been missing only two years does not make the testimony inadmissible; it might affect the burden of proof or presumption, but the testimony itself is not barred by that. So C is wrong.
+
+Option D says inadmissible because it is hearsay not within any exception. That would be correct if no hearsay exception applies. But we think the state of mind exception might apply. However, careful: The statement is "she told him that she planned to write her next novel under the pen name of Roberta Rector." That is a statement of future intent. Under FRE 803(3), a statement of the declarant's then-existing state of mind (such as intent) is admissible. So it is within an exception. But there is a nuance: The statement is being offered to prove that she actually used that pen name on the plane ticket. That is a classic use of the state of mind exception: to prove subsequent conduct consistent with that intent. See, e.g., Mutual Life Ins. Co. v. Hillmon, 145 U.S. 285 (1892) (statements of intent admissible to prove that the declarant went to a particular place). So it is admissible under that exception. However, some jurisdictions limit the use of such statements to prove the declarant's own conduct, not the conduct of others. Here, it's her own conduct. So it should be admissible. Therefore, D is incorrect.
+
+Thus, A seems correct. But we need to check if there is any other issue: The son is testifying about his mother's statement. That is hearsay, but it falls under the state of mind exception. So it is admissible. Option A says "admissible as circumstantial evidence" which is a bit vague but likely means it is not hearsay or is an exception. Actually, "circumstantial evidence" is not a hearsay exception; it's a type of evidence. But the answer choices are typical MBE style. Often, the correct answer is that it is admissible as a statement of then-existing state of mind, which is not hearsay or is an exception. Option A might be the best because it correctly identifies that it is admissible to prove she was on the plane. Option D says it is inadmissible hearsay, which is wrong. So answer is A.
+
+But let's double-check: Is there any issue with the fact that the statement was made to the son? That doesn't matter. Also, the son is a party? He is the plaintiff. The statement is not a party admission because it's not by a party. So B is wrong. C is clearly wrong. So A is correct.
+
+Thus, final answer: A.</think>The son's testimony about his mother's statement of intent to use the pen name "Roberta Rector" is admissible under the hearsay exception for then-existing state of mind (FRE 803(3)). This exception allows statements of intent to prove subsequent conduct consistent with that intent, making it circumstantial evidence that Roberta Monk was the passenger listed as Roberta Rector on the vanished flight. The other options are incorrect: party admission requires the statement to be by a party opponent, not a non-party; the seven-year presumption of death is irrelevant to admissibility; and the statement falls within a hearsay exception.
+
+Final Answer Option: A
+```
