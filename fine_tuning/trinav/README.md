@@ -51,14 +51,14 @@ From `analysis-framework/fine_tuning/chameleon` on your local machine, upload
 the Trinav folder. Replace the key and IP with your own:
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195 'mkdir -p ~/xai'
-scp -i fine_tuning/karimm_lease1.pem -r fine_tuning/trinav/ cc@129.114.109.195:~/xai/
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.26.200 'mkdir -p ~/xai'
+scp -i fine_tuning/karimm_lease1.pem -r fine_tuning/trinav/ cc@129.114.26.200:~/xai/
 ```
 
 Log in, create the environment, and install the pinned dependencies:
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.26.200
 cd ~/xai/trinav
 nvidia-smi
 python3 -m venv --system-site-packages .venv
@@ -83,7 +83,7 @@ adapter test also needs its final-test ID list. From the repository root on
 your local machine, copy them once (skip this if the files are already on the VM):
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195 \
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.26.200 \
 	'mkdir -p ~/xai/trinav/benchmarks'
 scp -i fine_tuning/karimm_lease1.pem \
 	benchmarks/LEET_Arg_Questions_cleaned_and_rationale_by_statement.json \
@@ -94,7 +94,7 @@ scp -i fine_tuning/karimm_lease1.pem \
 	benchmarks/LegalBench_legal_reasoning_causality_cleaned_baseline.json \
 	benchmarks/LegalBench_privacy_policy_entailment_cleaned.json \
 	benchmarks/LegalBench_privacy_policy_entailment_cleaned_baseline.json \
-	cc@129.114.109.195:~/xai/trinav/benchmarks/
+	cc@129.114.26.200:~/xai/trinav/benchmarks/
 ```
 
 ### 1. Baseline and CoT testing
@@ -412,10 +412,10 @@ copy the MBE data, evaluator, shared trainer files, and source benchmark to the
 VM. Replace the key and IP with your own (SKIP IF DONE DURING SETUP):
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195 \
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.26.200 \
 	'mkdir -p ~/xai/trinav/benchmarks'
 scp -i fine_tuning/karimm_lease1.pem -r fine_tuning/trinav/mbe \
-	cc@129.114.109.195:~/xai/trinav/
+	cc@129.114.26.200:~/xai/trinav/
 scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/run_hf_mbe.py \
 	fine_tuning/trinav/prompt_selector.py \
@@ -424,17 +424,17 @@ scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/claude_api.py \
 	fine_tuning/trinav/chameleon_utils.py \
 	fine_tuning/trinav/train_chameleon.py \
-	cc@129.114.109.195:~/xai/trinav/
+	cc@129.114.26.200:~/xai/trinav/
 scp -i fine_tuning/karimm_lease1.pem \
 	benchmarks/MBE-exam-questions_distilled_dataset_cleaned.json \
 	benchmarks/MBE-exam-questions_distilled_dataset_cleaned_baseline.json \
-	cc@129.114.109.195:~/xai/trinav/benchmarks/
+	cc@129.114.26.200:~/xai/trinav/benchmarks/
 ```
 
 Log in to the VM, activate the environment, and prepare the split:
 
 ```bash
-ssh -i fine_tuning/karimm_lease1.pem cc@129.114.109.195
+ssh -i fine_tuning/karimm_lease1.pem cc@129.114.26.200
 cd ~/xai/trinav
 source .venv/bin/activate
 python mbe/prepare_mbe_data.py \
@@ -567,7 +567,7 @@ scp -i fine_tuning/karimm_lease1.pem \
 	fine_tuning/trinav/legalbench-causality-cot-prompt.md \
 	fine_tuning/trinav/legalbench-privacy-baseline-prompt.md \
 	fine_tuning/trinav/legalbench-privacy-cot-prompt.md \
-	cc@129.114.109.195:~/xai/trinav/
+	cc@129.114.26.200:~/xai/trinav/
 ```
 
 Run baseline and CoT inference on every row in the input file, in file order.
@@ -707,6 +707,11 @@ visible GPU's reported VRAM. On an 80-GiB GPU this is about 76 GiB, leaving
 headroom for runtime allocations. This is a placement budget for loading the
 model, not a hard cap on all CUDA allocations; activations and the generation
 cache can still cause out-of-memory errors.
+If a model checkpoint already declares a Hugging Face quantization format, the
+loader preserves that configuration instead of overriding it with NF4.
+DeepSeek-V4 checkpoints do not include a Jinja chat template, so the shared
+loader formats prompts using DeepSeek's published message encoding. Thinking
+mode is enabled by default; pass `--disable-thinking` to use chat mode instead.
 The model still needs enough combined memory for its weights, activations, and
 generation cache; sharding does not guarantee that every out-of-memory
 condition can be avoided. This option applies to inference only, not
